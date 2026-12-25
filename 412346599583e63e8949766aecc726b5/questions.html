@@ -66,6 +66,10 @@ a:hover{color:var(--gold-bright)}
 .lede{font-size:18px;line-height:1.6;color:var(--body)}
 .note{font-size:14px;color:var(--dim)}
 
+/* record notice at the top of the page */
+.answered{margin-top:26px;padding:20px 22px;border:1px solid var(--gold);background:var(--gold-wash);
+  max-width:var(--prose);display:flex;flex-direction:column;gap:9px}
+
 /* masthead */
 .mast{padding:58px 0 34px;display:flex;flex-direction:column;gap:16px;
   border-bottom:1px solid var(--hairline-strong);max-width:var(--prose)}
@@ -161,6 +165,7 @@ button{
   align-self:flex-start;transition:background .15s;
 }
 button:hover{background:var(--gold-bright)}
+button:disabled,button:disabled:hover{background:transparent;color:var(--dim);border-color:var(--hairline-strong);cursor:not-allowed}
 button.ghost{background:transparent;color:var(--body);border-color:var(--hairline-strong)}
 button.ghost:hover{background:var(--raised);color:var(--cream)}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -193,7 +198,14 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
 }
 </style>
 
-<div class="wrap">
+<main class="wrap">
+
+<aside class="answered" role="note">
+  <p><strong>You have already answered these, in September. There is nothing to fill in or send.</strong></p>
+  <p>This page is kept for reference only. Prices, titles and some figures have changed since it was
+    written, so please go by the prototype and our emails for anything current.</p>
+  <p><a href="index.html">Back to the guided tour</a></p>
+</aside>
 
 <header class="mast">
   <div class="eyebrow gold">Appendage Antics</div>
@@ -208,9 +220,8 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     already made on your behalf, a handful genuinely decide the shape of the whole build. Then a plain
     account of the risks and costs we've found, including a few in your own numbers. None of it is
     meant to put you off. It's the stuff that's cheaper to face now than in month nine.</p>
-  <p class="note">Answer what you can. Questions marked <span class="must">Essential</span> are the ones
-    we can't start without. Your answers save as you type, so you can stop and come back — and there's a
-    Send button at the bottom when you're done.</p>
+  <p class="note">These are the questions as you answered them in September. The ones marked <span class="must">Essential</span> are the ones
+    we couldn't start without.</p>
 </header>
 
 <section id="questions">
@@ -248,18 +259,18 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     </div>
 
     <div class="q">
-      <div class="head"><span class="id">A2</span><span class="ask">Describe the most explicit clip you
+      <div class="head"><span class="id">A2</span><span class="ask" id="ask-A2">Describe the most explicit clip you
         would happily publish.</span><span class="must">Essential</span></div>
       <p class="sub">An example, not a rating — a sentence describing a video you'd be pleased to have
         win a category. This is the line everything gets built around.</p>
-      <textarea data-q="A2" data-essential="1" data-label="Most explicit clip you would publish" placeholder="For example: a contestant does X, wearing Y, and the camera shows…"></textarea>
+      <textarea aria-labelledby="ask-A2" data-q="A2" data-essential="1" data-label="Most explicit clip you would publish" placeholder="For example: a contestant does X, wearing Y, and the camera shows…"></textarea>
     </div>
 
     <div class="q">
-      <div class="head"><span class="id">A3</span><span class="ask">Describe the first thing you'd
+      <div class="head"><span class="id">A3</span><span class="ask" id="ask-A3">Describe the first thing you'd
         reject.</span><span class="must">Essential</span></div>
       <p class="sub">Where does an entry stop being funny and start being a problem for you?</p>
-      <textarea data-q="A3" data-essential="1" data-label="First thing you would reject"></textarea>
+      <textarea aria-labelledby="ask-A3" data-q="A3" data-essential="1" data-label="First thing you would reject"></textarea>
     </div>
 
     <div class="q">
@@ -308,7 +319,7 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
         <label><input type="radio" name="B2" value="No — somewhere else (see notes)"><span>No — somewhere else</span></label>
         <label><input type="radio" name="B2" value="Deliberately international, no home flavour"><span>Deliberately international, with no local flavour</span></label>
       </div>
-      <textarea data-q="B2n" data-label="Home market — notes" placeholder="If not New Zealand, where?"></textarea>
+      <textarea aria-label="Home market: notes" data-q="B2n" data-label="Home market — notes" placeholder="If not New Zealand, where?"></textarea>
     </div>
   </div>
 
@@ -322,11 +333,11 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     </header>
 
     <div class="q">
-      <div class="head"><span class="id">C1</span><span class="ask">Who will legally own and operate
+      <div class="head"><span class="id">C1</span><span class="ask" id="ask-C1">Who will legally own and operate
         the platform?</span><span class="must">Essential</span></div>
       <p class="sub">A registered company, a sole trader, something not yet formed? If a company exists,
         what's its name and where is it registered?</p>
-      <textarea data-q="C1" data-essential="1" data-label="Legal owner / operator"></textarea>
+      <textarea aria-labelledby="ask-C1" data-q="C1" data-essential="1" data-label="Legal owner / operator"></textarea>
     </div>
 
     <div class="q">
@@ -357,9 +368,9 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     </div>
 
     <div class="q">
-      <div class="head"><span class="id">C4</span><span class="ask">Is there a date this has to be live
+      <div class="head"><span class="id">C4</span><span class="ask" id="ask-C4">Is there a date this has to be live
         by, and what fixes it?</span><span class="help">Helpful</span></div>
-      <textarea data-q="C4" data-label="Target launch date"></textarea>
+      <textarea aria-labelledby="ask-C4" data-q="C4" data-label="Target launch date"></textarea>
     </div>
   </div>
 
@@ -385,12 +396,12 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     </div>
 
     <div class="q">
-      <div class="head"><span class="id">D2</span><span class="ask">The 75% cashback — what exactly
+      <div class="head"><span class="id">D2</span><span class="ask" id="ask-D2">The 75% cashback — what exactly
         triggers it, and what is it paid out of?</span><span class="must">Essential</span></div>
       <p class="sub">Cash back to a card, or credit on the site? Paid from the book price or the
         membership? We need the precise rule — and payment processors look closely at rebate schemes,
         so how it's worded matters as well as how it works.</p>
-      <textarea data-q="D2" data-essential="1" data-label="Cashback mechanics"></textarea>
+      <textarea aria-labelledby="ask-D2" data-q="D2" data-essential="1" data-label="Cashback mechanics"></textarea>
     </div>
 
     <div class="q">
@@ -418,11 +429,11 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     </div>
 
     <div class="q">
-      <div class="head"><span class="id">D5</span><span class="ask">Who funds the $4,000 grand prize,
+      <div class="head"><span class="id">D5</span><span class="ask" id="ask-D5">Who funds the $4,000 grand prize,
         and when is it set aside?</span><span class="help">Helpful</span></div>
       <p class="sub">Prize money that's promised publicly usually needs to be real and ring-fenced
         before entries open.</p>
-      <textarea data-q="D5" data-label="Prize funding"></textarea>
+      <textarea aria-labelledby="ask-D5" data-q="D5" data-label="Prize funding"></textarea>
     </div>
   </div>
 
@@ -443,15 +454,15 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
         <label><input type="radio" name="E1" value="Volume one only"><span>Volume one only</span></label>
         <label><input type="radio" name="E1" value="None finished yet"><span>None finished yet</span></label>
       </div>
-      <textarea data-q="E1n" data-label="Manuscripts — detail" placeholder="Which ones, and in what format — Word, PDF, ePub?"></textarea>
+      <textarea aria-label="Manuscripts: detail" data-q="E1n" data-label="Manuscripts — detail" placeholder="Which ones, and in what format — Word, PDF, ePub?"></textarea>
     </div>
 
     <div class="q">
-      <div class="head"><span class="id">E2</span><span class="ask">Do you hold full rights to the text
+      <div class="head"><span class="id">E2</span><span class="ask" id="ask-E2">Do you hold full rights to the text
         and the artwork?</span><span class="must">Essential</span></div>
       <p class="sub">Written by you, ghostwritten, co-authored, AI-assisted, commissioned art — all fine,
         we just need to know, because it affects what the terms of sale can promise.</p>
-      <textarea data-q="E2" data-essential="1" data-label="Rights to text and artwork"></textarea>
+      <textarea aria-labelledby="ask-E2" data-q="E2" data-essential="1" data-label="Rights to text and artwork"></textarea>
     </div>
 
     <div class="q">
@@ -499,11 +510,11 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     </div>
 
     <div class="q">
-      <div class="head"><span class="id">F3</span><span class="ask">Who are the judges, and are they
+      <div class="head"><span class="id">F3</span><span class="ask" id="ask-F3">Who are the judges, and are they
         real people who've agreed?</span><span class="must">Essential</span></div>
       <p class="sub">The prototype's panel is invented. A real competition needs real judges, named in
         the terms.</p>
-      <textarea data-q="F3" data-essential="1" data-label="Judges"></textarea>
+      <textarea aria-labelledby="ask-F3" data-q="F3" data-essential="1" data-label="Judges"></textarea>
     </div>
 
     <div class="q">
@@ -530,11 +541,11 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     </header>
 
     <div class="q">
-      <div class="head"><span class="id">G1</span><span class="ask">Who will watch every video before it
+      <div class="head"><span class="id">G1</span><span class="ask" id="ask-G1">Who will watch every video before it
         goes live?</span><span class="must">Essential</span></div>
       <p class="sub">Every single one, by a person, before the public sees it. At a thousand entrants
         submitting ten videos each, that's ten thousand reviews. Is that you, a hire, an agency?</p>
-      <textarea data-q="G1" data-essential="1" data-label="Who moderates"></textarea>
+      <textarea aria-labelledby="ask-G1" data-q="G1" data-essential="1" data-label="Who moderates"></textarea>
     </div>
 
     <div class="q">
@@ -549,9 +560,9 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     </div>
 
     <div class="q">
-      <div class="head"><span class="id">G3</span><span class="ask">Who answers customer emails and
+      <div class="head"><span class="id">G3</span><span class="ask" id="ask-G3">Who answers customer emails and
         refund requests?</span><span class="help">Helpful</span></div>
-      <textarea data-q="G3" data-label="Customer support"></textarea>
+      <textarea aria-labelledby="ask-G3" data-q="G3" data-label="Customer support"></textarea>
     </div>
   </div>
 
@@ -577,11 +588,11 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     </div>
 
     <div class="q">
-      <div class="head"><span class="id">H2</span><span class="ask">Are there four different hero images,
+      <div class="head"><span class="id">H2</span><span class="ask" id="ask-H2">Are there four different hero images,
         or is it the same one everywhere?</span><span class="help">Helpful</span></div>
       <p class="sub">Home, the e-books page, the awards page and the campaign page currently all use the
         same picture with a different headline. It's the four biggest moments on the site.</p>
-      <textarea data-q="H2" data-label="Hero image variety"></textarea>
+      <textarea aria-labelledby="ask-H2" data-q="H2" data-label="Hero image variety"></textarea>
     </div>
 
     <div class="q">
@@ -608,17 +619,16 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     </div>
 
     <div class="q">
-      <div class="head"><span class="id">H5</span><span class="ask">Anything else you want to tell
+      <div class="head"><span class="id">H5</span><span class="ask" id="ask-H5">Anything else you want to tell
         us?</span><span class="help">Helpful</span></div>
-      <textarea data-q="H5" data-label="Anything else" placeholder="Anything we haven't asked about, or anything in the prototype you'd change."></textarea>
+      <textarea aria-labelledby="ask-H5" data-q="H5" data-label="Anything else" placeholder="Anything we haven't asked about, or anything in the prototype you'd change."></textarea>
     </div>
   </div>
 
   <div class="export">
-    <h3>Send us your answers</h3>
-    <p class="note">Nothing leaves this page until you press Send. Your answers save in this browser as
-      you go, so you can come back and finish later — but only on this device, so do send them when
-      you're done.</p>
+    <h3>Your answers</h3>
+    <p class="note">Nothing leaves this page. Anything you type saves in this browser, on this device
+      only.</p>
 
     <div class="who">
       <label>Your name
@@ -630,10 +640,9 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
       </label>
     </div>
 
-    <input type="text" id="pot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-
     <div class="btnrow">
-      <button type="button" id="send">Send my answers</button>
+      <button type="button" id="send" disabled aria-describedby="send-note">Send my answers</button>
+      <span class="note" id="send-note">Sent in September. Nothing more to send.</span>
       <button type="button" class="ghost" id="collect">Copy them instead</button>
       <button type="button" class="ghost" id="clear">Clear the form</button>
     </div>
@@ -642,7 +651,7 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
 
     <div id="fallback" hidden>
       <p class="note">Select everything below, copy it, and paste it into an email to us.</p>
-      <textarea id="out" readonly placeholder="Your answers will appear here."></textarea>
+      <textarea id="out" aria-label="Your answers, ready to copy" readonly placeholder="Your answers will appear here."></textarea>
     </div>
   </div>
 </section>
@@ -775,7 +784,7 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
   </div>
   <div class="flow">
     <ol>
-      <li><strong>You send back the answers</strong> — the essential ones at minimum.</li>
+      <li><strong>You sent back the answers</strong> in September, so this step is done.</li>
       <li><strong>We price it properly.</strong> With your answer to section A we can get real quotes for
         payment processing, age verification and video hosting, rather than ranges. Those quotes take a
         few weeks to come back, so the sooner they're requested the better.</li>
@@ -794,7 +803,7 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
     relevant providers and a New Zealand lawyer before you rely on them.</p>
 </div>
 
-</div>
+</main>
 
 <script>
 (function () {
@@ -862,13 +871,9 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
   document.addEventListener('input', function () { store(snapshot()); refresh(); });
   document.addEventListener('change', function () { store(snapshot()); refresh(); });
 
-  var ENDPOINT = 'https://formspree.io/f/mrpgqllv';
-
   var out = document.getElementById('out');
   var msg = document.getElementById('msg');
   var fallback = document.getElementById('fallback');
-  var sendBtn = document.getElementById('send');
-  var card = document.querySelector('.export');
 
   function say(text, cls) {
     msg.textContent = text;
@@ -941,51 +946,6 @@ button.ghost:hover{background:var(--raised);color:var(--cream)}
       }, function () {});
     }
   }
-
-  sendBtn.addEventListener('click', function () {
-    var built = build();
-
-    if (!built.answered) {
-      say('Nothing to send yet — answer a question or two first.', 'bad');
-      return;
-    }
-    if (!built.email) {
-      say('Please add your email above so we can reply.', 'bad');
-      document.getElementById('who-email').focus();
-      return;
-    }
-    if (document.getElementById('pot').value) { return; }
-
-    var body = {
-      _subject: 'Appendage Antics — pre-build answers' + (built.name ? ' from ' + built.name : ''),
-      name: built.name,
-      email: built.email,
-      Summary: built.text
-    };
-    Object.keys(built.payload).forEach(function (k) { body[k] = built.payload[k]; });
-    if (built.blank.length) { body['Still to answer'] = built.blank.join('; '); }
-
-    sendBtn.disabled = true;
-    say('Sending…', 'working');
-
-    window.fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(body)
-    }).then(function (res) {
-      if (!res.ok) { throw new Error('rejected'); }
-      card.className = 'export sent';
-      card.querySelector('h3').textContent = 'Thank you — that came through';
-      say('Your answers are with us. We\'ll come back to you once we\'ve had a proper read.', '');
-      sendBtn.hidden = true;
-      fallback.hidden = true;
-    }).catch(function () {
-      sendBtn.disabled = false;
-      showCopy(built,
-        'That didn\'t send — the connection or a blocker got in the way. Nothing is lost: copy the text below and email it to us instead.',
-        'bad');
-    });
-  });
 
   document.getElementById('collect').addEventListener('click', function () {
     showCopy(build(), 'Ready — select it all and copy, then paste it into an email to us.', '');

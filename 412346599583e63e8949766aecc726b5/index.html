@@ -28,6 +28,7 @@
   --gold-bright:#f0c75e;
   --gold-pale:#fde08d;
   --gold-deep:#8f6b29;
+  --gold-small:#b08a3e; /* gold for small text, readable on the dark background */
 
   --cream:#f2ede4;
   --dim:#9c978c;
@@ -116,9 +117,9 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.15;mar
 }
 .rail a{
   display:block;padding:6px 12px;border-radius:3px;border:0;
-  color:var(--cream);font-size:13.5px;line-height:1.4;opacity:.78;
+  color:rgba(242,237,228,.78);font-size:13.5px;line-height:1.4;
 }
-.rail a:hover{background:rgba(242,237,228,.05);opacity:1;color:var(--cream)}
+.rail a:hover{background:rgba(242,237,228,.05);color:var(--cream)}
 .rail a .rt{font-family:var(--font-mono);font-size:10.5px;color:var(--dim);display:block;margin-top:1px}
 
 .main{flex:1 1 auto;min-width:0;padding:0 48px 140px;display:flex;justify-content:center}
@@ -133,7 +134,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.15;mar
   margin:0 -48px 0;
 }
 .cover h1{
-  font-size:clamp(38px,6vw,68px);font-weight:900;letter-spacing:.02em;
+  font-size:clamp(30px,6vw,68px);font-weight:900;letter-spacing:.02em;
   text-transform:uppercase;text-shadow:0 0 24px rgba(212,175,55,.35);
   margin:16px 0 0;
 }
@@ -240,10 +241,11 @@ figure.shot{margin:30px 0 34px}
 .shot.tall .scrollport::-webkit-scrollbar-track{background:rgba(0,0,0,.3)}
 .shot.tall .scrollport::-webkit-scrollbar-thumb{border-radius:4px;background:rgba(212,175,55,.35)}
 .shot.tall .scrollport::-webkit-scrollbar-thumb:hover{background:rgba(212,175,55,.6)}
+.shot.tall .scrollport:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
 .shot .scrollhint{
   display:inline-flex;align-items:center;gap:7px;margin-left:auto;
   font-family:var(--font-sans);font-size:9.5px;font-weight:600;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gold-small);
   flex:0 0 auto;
 }
 
@@ -273,7 +275,7 @@ figure.shot{margin:30px 0 34px}
 .walk li::before{
   content:counter(walk,decimal-leading-zero);
   position:absolute;left:0;top:1px;
-  font-family:var(--font-mono);font-size:11.5px;color:var(--gold-deep);
+  font-family:var(--font-mono);font-size:11.5px;color:var(--gold-small);
   letter-spacing:.06em;
 }
 .walk li b{color:var(--cream);font-weight:600;opacity:1}
@@ -303,7 +305,7 @@ footer.end{
   .layout{display:block}
   .rail{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--hairline)}
   .main{padding:0 22px 100px}
-  .cover{margin:0 -22px}
+  .cover{margin:0 -22px;padding-left:22px;padding-right:22px}
 }
 @media print{
   .rail{display:none}
@@ -394,13 +396,13 @@ footer.end{
     <!-- ---------------- COVER ---------------- -->
     <header class="cover" id="cover">
       <div class="eyebrow-gold">A guided tour of the prototype</div>
-      <h1 class="gold-text">Appendage&nbsp;Antics</h1>
+      <h1 class="gold-text">Appendage Antics</h1>
       <p class="lede">
         Every screen that has been built, what it is for, and how the pieces fit
         together — the e-book series, the competition, and the membership tiers,
         working as one platform.
       </p>
-      <div class="meta">Prepared for Zara &middot; August 2026</div>
+      <div class="meta">Prepared for Zara, December 2026</div>
     </header>
 
     <!-- ---------------- HOW TO READ ---------------- -->
@@ -454,9 +456,9 @@ footer.end{
       </div>
 
       <div class="note is-gold">
-        <strong>On the content.</strong> Your material is used as you supplied it — the
-        brand, both award shows, the book titles, the tier names and prices, the prize
-        board, the division structure. Everything else — the members, the entries, the
+        <strong>On the content.</strong> Your material is used as you supplied it: the brand, The Triumphant Todger Awards,
+        the five books, the tier names and prices, the prize board, the division
+        structure. Everything else — the members, the entries, the
         comments, the statistics, the staff — is invented to make the screens feel
         inhabited. None of those people exist.
       </div>
@@ -471,34 +473,32 @@ footer.end{
       </div>
 
       <p class="lede">
-        Two things happen before anyone sees a single page, and both exist because the
-        platform is R18.
+        Two things happen before anyone starts browsing: a check that they are an adult, and
+        a choice about cookies.
       </p>
 
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com</span></div>
           <img src="img/00-age-gate.webp" alt="The age gate. First visit only — it remembers the answer for the rest of the session." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>The age gate.</b> First visit only — it remembers the answer for the rest of the session.</figcaption>
       </figure>
 
       <p>
-        The age gate is a hard stop, not a banner. Nothing behind it renders until it is
-        answered, which is what an R18 platform is expected to do and what a payment
+        The age gate is a hard stop, not a banner. Nothing behind it can be read, clicked or reached with the keyboard until it is answered, which is what an R18 platform is expected to do and what a payment
         provider will ask you to demonstrate.
       </p>
 
       <div class="note">
-        <strong>Worth being straight about:</strong> a self-declared date of birth is the
-        prototype's stand-in for real age verification. A live R18 platform taking card
-        payments would use a third-party verification service, and that is a real line
-        item. The screen says so rather than pretending otherwise.
+        <strong>Worth being straight about:</strong> the gate is one button, where a visitor declares they are 18 or over. It is a check
+        at the door, not proof of age. Real ID checks come later, with memberships
+        and uploads, and nothing in this prototype carries one out.
       </div>
 
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com</span></div>
           <img src="img/00-cookie-banner.webp" alt="The cookie choice. Essential-only and accept-all are both one click; neither is disguised." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>The cookie choice.</b> Essential-only and accept-all are both one click; neither is disguised.</figcaption>
@@ -540,40 +540,42 @@ footer.end{
 
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/</span></div>
-          <img src="img/01-home-fold.webp" alt="The opening view. One headline, one primary action, and the prize figure doing the persuading." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/</span></div>
+          <img src="img/01-home-fold.webp" alt="The opening view. One headline, one primary action, and the $4,000 prize in the strip above them." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>The opening view.</b> One headline, one primary action, and the prize figure doing the persuading.</figcaption>
+        <figcaption><b>The opening view.</b> One headline, one primary action, and the $4,000 prize in the strip above them.</figcaption>
       </figure>
 
       <p>
         The proposition is genuinely three things at once — a book series, a video
         competition and a membership — and that is a lot to land at once. So the page
-        introduces them in dependency order rather than importance order: the book comes
-        first because it is the cheapest thing to say yes to and it is the key to the
-        rest.
+        introduces them in dependency order rather than importance order: the book comes first because it is the key to the rest.
       </p>
 
       <ol class="walk">
-        <li><b>The hero.</b> The brand, the promise, and a single gold call to action. Only one button on this screen is gold; everything else is deliberately quieter, so the eye has somewhere to land.</li>
-        <li><b>How it works.</b> Buy Volume One → get your two accounts → upload your entries → climb the ladder. Four steps, because the mechanic is unusual enough that it needs stating plainly.</li>
-        <li><b>The prize board.</b> The money, up front. This is the single most persuasive fact on the site and it is not buried.</li>
-        <li><b>Live from the gallery.</b> A handful of recent entries, so the platform looks inhabited rather than empty on day one.</li>
-        <li><b>The tiers, in brief.</b> Enough to show there is a ladder, with the detail deferred to the Memberships page.</li>
+        <li><b>The hero.</b> The brand, the promise, and a single gold call to action. The only gold action is Join the Antics; everything else is deliberately quieter, so
+        the eye has somewhere to land.</li>
+        <li><b>A taste, then the launch offer.</b> Three small things a visitor can try straight away, then the opening campaign with its 250 places.</li>
+        <li><b>The five books.</b> Every cover with its price, and the bundle beside them.</li>
+        <li><b>The Awards.</b> The two divisions, the season timeline from entries to heats,
+        semi-finals and gala, and the $4,000 on offer. The prize is the single most
+        persuasive fact on the site and it is not buried.</li>
+        <li><b>Live from the gallery.</b> Three free entries, so the platform looks inhabited rather than empty on day one.</li>
+        <li><b>The memberships, in brief.</b> Enough to show there is a ladder, with the detail deferred to the Memberships page.</li>
       </ol>
 
       <figure class="shot tall">
         <div class="frame">
           <div class="bar">
             <span class="dots"><i></i><i></i><i></i></span>
-            <span class="addr">appendageantics.co.nz/#/</span>
+            <span class="addr">appendageantics.com/#/</span>
             <span class="scrollhint">Scroll inside ↓</span>
           </div>
-          <div class="scrollport">
-            <img src="img/01-home-full.webp" alt="The complete home page, top to bottom." width="1800" height="8014" loading="lazy" decoding="async">
+          <div class="scrollport" tabindex="0" role="group" aria-label="The complete home page, scrollable picture">
+            <img src="img/01-home-full.webp" alt="The complete home page, top to bottom." width="1800" height="8888" loading="lazy" decoding="async">
           </div>
         </div>
-        <figcaption><b>The whole page, top to bottom.</b> Scroll inside the frame to see how the five sections hand over to each other.</figcaption>
+        <figcaption><b>The whole page, top to bottom.</b> Scroll inside the frame to see how each section hands over to the next.</figcaption>
       </figure>
 
       <div class="note">
@@ -593,10 +595,11 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/books</span></div>
-          <img src="img/02-books.webp" alt="All five volumes. Each carries its own accent colour, used consistently wherever that volume appears." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/books</span></div>
+          <img src="img/02-books.webp" alt="The series page. The five covers sit just below this opening, each with its own accent colour." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>All five volumes.</b> Each carries its own accent colour, used consistently wherever that volume appears.</figcaption>
+        <figcaption><b>The series page.</b> The five covers sit just below this opening, each with its
+        own accent colour.</figcaption>
       </figure>
 
       <p class="lede">
@@ -621,9 +624,9 @@ footer.end{
       </ol>
 
       <div class="note">
-        <strong>On the covers.</strong> These are your five redesigned landscape covers, shown
-        whole and exactly as you made them. All five are titled <em>Appendage Antics</em>, Volume
-        One to Five, as your covers read, with the subtitle <em>The Triumphant Todger Awards</em>.
+        <strong>On the covers.</strong> These are your five redesigned landscape covers, shown whole and exactly as you made them. Each book is titled <em>Appendage
+        Antics</em> with its volume number, as your covers read, and carries the
+        line <em>The Triumphant Todger Awards</em>.
       </div>
     </section>
 
@@ -636,7 +639,7 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/books/vol-1</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/books/vol-1</span></div>
           <img src="img/03-vol1.webp" alt="The way in. Volume One gets the fullest treatment on the site, because it is the purchase everything else depends on." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>The way in.</b> Volume One gets the fullest treatment on the site, because it is the purchase everything else depends on.</figcaption>
@@ -656,17 +659,20 @@ footer.end{
       <ol class="walk">
         <li><b>Sample challenges.</b> Three of the twenty, shown in full and word for word from your book. The other seventeen stay sealed. Showing nothing asks for blind trust; showing everything removes the reason to buy — three is enough to prove the tone is funny rather than crude.</li>
         <li><b>What you're in for.</b> The shape of the book: how many challenges, how they escalate, how they are meant to be used.</li>
-        <li><b>Look inside.</b> Six real pages from the book, spiral binding and all: the cover, page 2 (your disclaimer, still the blank placeholder until your lawyer finishes it), the welcome page and the first three activities.</li>
+        <li><b>Look inside.</b> Six real pages from the book, spiral binding and all: the cover, your copyright disclaimer and R18 warning, the first page of the safety notice, the welcome page and the first two activities.</li>
         <li><b>Reader verdicts.</b> Social proof, kept short and specific.</li>
-        <li><b>The competition unlock.</b> The purchase is not just a book — it is a ticket, two member accounts, and eligibility for the cashback campaign. Stated here rather than left for the buyer to discover.</li>
+        <li><b>The competition unlock.</b> The purchase is not just a book — it is a ticket into the competition, for up to two competition accounts. The
+        cashback campaign starts here too. Stated here rather than left for the buyer to discover.</li>
         <li><b>The rest of the series.</b> The onward path, once the important decision has been made.</li>
       </ol>
 
       <div class="note is-gold">
-        <strong>Why the sample challenges matter more than they look.</strong> This is the
-        only place on the public site where a visitor sees your actual writing. The three
-        shown are simply the first three activities in each book, exactly as you wrote them;
-        which three to show is a choice worth making with care before launch.
+        <strong>Why the sample challenges matter more than they look.</strong> For most
+        visitors this is the first real taste of your writing. The same samples
+        appear on the other book pages, the Challenge Wall and Spin the Antics, so
+        they work hard. The three shown are simply the first three activities in
+        each book; which three to show is a choice worth making with care before
+        launch.
       </div>
     </section>
 
@@ -679,7 +685,7 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/books/vol-2</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/books/vol-2</span></div>
           <img src="img/04-vol2.webp" alt="The later volumes. A lighter template, since the selling has already been done by Volume One." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>The later volumes.</b> A lighter template, since the selling has already been done by Volume One.</figcaption>
@@ -692,16 +698,14 @@ footer.end{
 
       <p>
         They are deliberately lighter than Volume One. Someone reading about Volume Four
-        has almost certainly already bought Volume One; they do not need the competition
-        explained again, they need to know what is in this book and how to get it. Repeating
+        has almost certainly already bought Volume One; they need one line saying Season One is judged from Volume One, and then they need to know what is in this book and how to get it. Repeating
         the full pitch on all five pages would dilute the one page that has to convert.
       </p>
 
       <div class="note">
-        <strong>A small thing worth flagging.</strong> Volume Five appears as
-        <em>Champion of Chaos</em> on one of your posters. The prototype now follows your covers,
-        which carry no per-volume title: every book is <em>Appendage Antics</em>, Volume N. If
-        you want per-volume names, that is yours to decide.
+        <strong>On the titles.</strong> The prototype follows your covers, so no book
+        carries a separate name of its own. Every one is <em>Appendage Antics</em>
+        and its volume number, everywhere it appears.
       </div>
     </section>
 
@@ -718,42 +722,45 @@ footer.end{
       </div>
 
       <p class="lede">
-        Eight tiers across two divisions, and the page's real job is to make choosing
-        between them feel obvious rather than exhausting.
+        Eight options for Blokes, eight for Gals and eight for both together. The page's
+        real job is to make choosing between them feel obvious rather than
+        exhausting.
       </p>
 
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/memberships</span></div>
-          <img src="img/05-memberships.webp" alt="The tier ladder. Blokes and Gals are a tab, not two separate pages — so a visitor never has to go back to compare." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/memberships</span></div>
+          <img src="img/05-memberships.webp" alt="The Memberships page. Blokes, Gals and Combined are tabs on one page, so a visitor
+        never has to go back to compare." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>The tier ladder.</b> Blokes and Gals are a tab, not two separate pages — so a visitor never has to go back to compare.</figcaption>
+        <figcaption><b>The Memberships page.</b> Blokes, Gals and Combined are tabs on one page, so a
+        visitor never has to go back to compare.</figcaption>
       </figure>
 
       <p>
-        Your two divisions are handled as a switch at the top of the page rather than as
-        separate destinations. It keeps one clean URL to advertise, and it means somebody
-        who lands on the wrong division is one click from the right one instead of lost.
+        Blokes, Gals and Combined are handled as a three-way switch at the top of the page
+        rather than as separate destinations. It keeps one clean URL to advertise, and it means somebody who lands on the wrong one is one click from the right one instead of lost.
       </p>
 
       <p>
-        Each tier card carries its name, its monthly price, the total across the six-month
-        commitment, and what the tier actually unlocks. That total is worth stating plainly:
+        Each tier card carries its name, its price, how long it runs and what it actually
+        unlocks. The terms go from one week to twelve months, and the comparison
+        table lower down gives the full total for each. That total is worth stating
+        plainly:
         a monthly figure alone quietly understates what someone is signing up for, and a
         member who feels ambushed at month three is a refund request, not a member.
       </p>
 
       <div class="note">
-        <strong>Two things in your pricing worth a conversation.</strong> They are yours to
-        rule on, not ours to change, so the prototype reproduces them exactly as your store
-        has them — but they are the sort of thing a sharp customer notices, and Mark will
-        raise both with you separately.
+        <strong>Your current price table is in.</strong> Blokes and Gals cost the same at
+        every tier, Combined covers both, and every step up the viewing ladder keeps
+        what the one below it had and adds something new. The same table feeds every
+        page, so no two pages can quote different prices.
       </div>
 
       <p>
-        The page ends with the questions that otherwise become support tickets: when billing
-        starts, what the six-month commitment means, how to change tier, and what happens at
-        the end of a term. Answering them here costs a little momentum. Not answering them
+        The page ends with the questions that otherwise become support tickets: whether joining means appearing on camera, whether Gals pay the same as Blokes, how
+        Secret Platinum differs from Platinum, and how voting works. Answering them here costs a little momentum. Not answering them
         costs refunds, which are considerably more expensive.
       </p>
 
@@ -761,19 +768,19 @@ footer.end{
         <div class="frame">
           <div class="bar">
             <span class="dots"><i></i><i></i><i></i></span>
-            <span class="addr">appendageantics.co.nz/#/memberships</span>
+            <span class="addr">appendageantics.com/#/memberships</span>
             <span class="scrollhint">Scroll inside ↓</span>
           </div>
-          <div class="scrollport">
-            <img src="img/05-memberships-full.webp" alt="The complete Memberships page, including the full tier ladder and the billing questions." width="1800" height="9853" loading="lazy" decoding="async">
+          <div class="scrollport" tabindex="0" role="group" aria-label="The complete Memberships page, scrollable picture">
+            <img src="img/05-memberships-full.webp" alt="The complete Memberships page, including the full tier ladder and the billing questions." width="1800" height="10258" loading="lazy" decoding="async">
           </div>
         </div>
-        <figcaption><b>The full ladder.</b> Worth scrolling — this is the page that has to make an eight-tier decision feel like a two-tier one.</figcaption>
+        <figcaption><b>The full ladder.</b> Worth scrolling — this is the page that has to make an eight-way decision feel like a simple one.</figcaption>
       </figure>
 
       <div class="note">
-        <strong>What is not real here.</strong> Choosing a tier adds it to a cart and the
-        cart totals correctly, but no payment is taken and no card details are asked for.
+        <strong>What is not real here.</strong> Choosing a tier adds it to a cart, the cart totals correctly, and the checkout shows
+        a pretend card form so you can see the step. Nothing typed there is kept or charged.
         A live platform needs a payment provider willing to handle R18 content, which is a
         real conversation with real rates attached.
       </div>
@@ -788,10 +795,10 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/competition</span></div>
-          <img src="img/06-competition.webp" alt="Rules, prize board and the calendar — the whole 24-month structure on one page." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/competition</span></div>
+          <img src="img/06-competition.webp" alt="The Awards page. The rules, the prize board and the calendar all follow below this opening." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>Rules, prize board and the calendar</b> — the whole 24-month structure on one page.</figcaption>
+        <figcaption><b>The Awards page.</b> The rules, the prize board and the calendar all follow below this opening.</figcaption>
       </figure>
 
       <p class="lede">
@@ -801,22 +808,23 @@ footer.end{
 
       <p>
         The complication is that there are two different things people call "divisions."
-        Blokes and Gals are <em>what you enter</em> — two award shows, each with its own
-        host and its own trophy cabinet. Public and Private are <em>how you enter</em> —
-        in the open, or with your identity sealed behind the gold censor bars. Those are
+        Blokes and Gals are <em>what you enter</em>: one title, The Triumphant Todger
+        Awards, with a ladder for each. Public and Private are <em>how you
+        enter</em>: in the open, or in private, where only the judges and your own
+        team ever see the entry and members can neither watch it nor vote on it. Those are
         independent choices, and conflating them is the fastest way to lose a reader.
       </p>
 
       <p>
-        So the page states it in exactly that form, in one line, before showing anything
-        else: <em>Blokes and Gals are what you enter; Public or Private is how you enter it.</em>
+        So the page states it in exactly that form, in one line, before showing either division: <em>Blokes and Gals are what you enter; Public or Private is how you enter it.</em>
       </p>
 
       <ol class="walk">
-        <li><b>How it works.</b> Five steps from buying Volume One to standing on a podium.</li>
-        <li><b>Entry requirements.</b> Short list, hard rules — verified adult, proof of purchase, your own footage, nothing explicit.</li>
+        <li><b>How it works.</b> Four steps, from buying Volume One to sending in your videos.</li>
+        <li><b>Entry requirements.</b> Five of them: buy Volume One, show proof of purchase, be 18 or over, have an
+        approved competition account, and upload through the platform.</li>
         <li><b>The two divisions.</b> The Public/Private choice explained as a genuine choice rather than a setting, because for a lot of your likely entrants it is the difference between entering and not.</li>
-        <li><b>The full prize board.</b> Every placing in both shows, plus the overall honours.</li>
+        <li><b>The full prize board.</b> Every placing in the Public and Private divisions, the Grand Prize, and the spot prizes.</li>
         <li><b>The calendar.</b> Where we are now, when voting closes, and when the gala runs.</li>
       </ol>
 
@@ -824,14 +832,15 @@ footer.end{
         <div class="frame">
           <div class="bar">
             <span class="dots"><i></i><i></i><i></i></span>
-            <span class="addr">appendageantics.co.nz/#/competition</span>
+            <span class="addr">appendageantics.com/#/competition</span>
             <span class="scrollhint">Scroll inside ↓</span>
           </div>
-          <div class="scrollport">
-            <img src="img/06-competition-full.webp" alt="The complete Competition page, including the full prize board and the calendar." width="1800" height="12654" loading="lazy" decoding="async">
+          <div class="scrollport" tabindex="0" role="group" aria-label="The complete Competition page, scrollable picture">
+            <img src="img/06-competition-full.webp" alt="The complete Competition page, including the full prize board and the calendar." width="1650" height="15794" loading="lazy" decoding="async">
           </div>
         </div>
-        <figcaption><b>The entire competition on one page</b> — rules, both divisions, the full prize board and the calendar. The longest page on the site, and deliberately so.</figcaption>
+        <figcaption><b>The entire competition on one page</b> — rules, divisions, the full prize board, the calendar and the four judging criteria.
+        A long page, and deliberately so.</figcaption>
       </figure>
 
       <div class="note is-gold">
@@ -854,10 +863,12 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/gallery</span></div>
-          <img src="img/07-gallery.webp" alt="Entries as gold &quot;CLASSIFIED&quot; cards. Nothing explicit is ever shown — the joke does the work." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/gallery</span></div>
+          <img src="img/07-gallery.webp" alt="The gallery opens with your Awards artwork. The entries, some free and some behind
+        the gold bar, start just below." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>Entries as gold "CLASSIFIED" cards.</b> Nothing explicit is ever shown — the joke does the work.</figcaption>
+        <figcaption><b>The gallery opens with your Awards artwork.</b> The entries, some free and some
+        behind the gold bar, start just below.</figcaption>
       </figure>
 
       <p class="lede">
@@ -866,8 +877,8 @@ footer.end{
       </p>
 
       <p>
-        Every entry appears as a card. Some are free to watch; most are behind a gold
-        censor bar. That split is the entire commercial argument for a membership, made
+        Every public entry appears as a card. Of the fourteen shown, half are free to watch
+        and half are behind a gold censor bar. That split is the entire commercial argument for a membership, made
         visually rather than in a sentence: a visitor can see there is a great deal here,
         and see precisely what they are not getting.
       </p>
@@ -880,11 +891,9 @@ footer.end{
       </ol>
 
       <div class="note">
-        <strong>The censor bars are the brand, not a workaround.</strong> Nothing explicit
-        appears anywhere on this platform — the humour is entirely innuendo. The gold
-        "CLASSIFIED" treatment turns that constraint into the house style, and it is what
-        lets the site be genuinely funny while staying something a payment provider will
-        touch.
+        <strong>The censor bars are the brand, not a workaround.</strong> Nothing explicit appears anywhere in this prototype; the humour is entirely
+        innuendo. The gold "CLASSIFIED" treatment turns that into the house style,
+        and lets a card be genuinely funny without showing a thing.
       </div>
     </section>
 
@@ -897,10 +906,12 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/entry/tt-001</span></div>
-          <img src="img/08-entry.webp" alt="One entry in full — votes, score, comments, and the paywall doing its job." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/entry/tt-001</span></div>
+          <img src="img/08-entry.webp" alt="One entry in full, with its votes and the sign-in that voting needs. The judges'
+        scores and the comments follow below." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>One entry in full</b> — votes, score, comments, and the paywall doing its job.</figcaption>
+        <figcaption><b>One entry in full</b>, with its votes and the sign-in that voting needs. The
+        judges' scores and the comments follow below.</figcaption>
       </figure>
 
       <p class="lede">
@@ -910,15 +921,17 @@ footer.end{
 
       <p>
         This page is where a casual visitor is most likely to convert, because it is where
-        the paywall stops being an abstraction. The entry is visible. The comments are
-        roped off. The voting paddle is not theirs. Each of those is a specific, felt
+        the paywall stops being an abstraction. On a free entry the video and the comments are open to everyone, but joining in is
+        not. They can read the jokes and not answer them. The voting paddle is not
+        theirs. Each of those is a specific, felt
         absence rather than a marketing claim about membership benefits.
       </p>
 
       <ol class="walk">
         <li><b>The entry itself</b> — title, entrant, challenge category, division, and how long it has been up.</li>
-        <li><b>Score and votes.</b> Vote counts are themselves a tier perk, so a lower-tier member sees the entry but not the numbers — the gating is layered rather than binary.</li>
-        <li><b>The comment thread</b>, with a clearly-explained rope across it for anyone not entitled to join in.</li>
+        <li><b>Score and votes.</b> The judges' scores are shown against the four named
+        criteria: skill, creativity, entertainment and originality. Vote counts are themselves a tier perk, so a lower-tier member sees the entry but not the numbers — the gating is layered rather than binary.</li>
+        <li><b>The comment thread</b>, open to read, with a clear note that posting starts at Expert.</li>
         <li><b>More from the gallery</b> — because the goal is a second click, then a third.</li>
       </ol>
 
@@ -939,15 +952,16 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/leaderboard</span></div>
-          <img src="img/09-leaderboard.webp" alt="The podium and the ladder. Public and Private divisions rank separately." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/leaderboard</span></div>
+          <img src="img/09-leaderboard.webp" alt="The podium and the ladder. One board, with a filter for Blokes or Gals." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>The podium and the ladder.</b> Public and Private divisions rank separately.</figcaption>
+        <figcaption><b>The podium and the ladder.</b> One board, with a filter for Blokes or Gals.</figcaption>
       </figure>
 
       <p class="lede">
-        Standings for both divisions, updated as votes come in — and the page that gives
-        members a reason to come back daily.
+        Standings for Blokes and Gals, placed by the judging panel's scores with the votes
+        shown beside them, and the page that gives members a reason to keep coming
+        back.
       </p>
 
       <p>
@@ -960,7 +974,8 @@ footer.end{
       <ol class="walk">
         <li><b>The podium</b> — top three, given real visual weight.</li>
         <li><b>The full ladder</b>, with movement indicators so a member can see who is climbing.</li>
-        <li><b>Division filters</b>, since Public and Private are ranked separately and a combined list would be meaningless.</li>
+        <li><b>Filters for Blokes and Gals</b>, or both together. Everyone named here entered
+        publicly; Secret Platinum entrants stay sealed.</li>
         <li><b>A sticky "you" bar</b> so a signed-in member never has to hunt for their own row.</li>
       </ol>
 
@@ -968,8 +983,8 @@ footer.end{
         <strong>The line about vote integrity is doing real work.</strong> The page states
         that every vote is logged, capped and audited. In a competition with $4,000 attached
         and a membership that can vote, "can my mates just brigade this?" is the first
-        question a serious entrant asks — and the honest answer needs to be visible before
-        they enter, not after they lose.
+        question a serious entrant asks — and the honest answer needs to be visible before they enter, not after they lose.
+        The page also says plainly that the placings come from the panel's scores.
       </div>
     </section>
 
@@ -982,10 +997,10 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/promo</span></div>
-          <img src="img/10-promo.webp" alt="The 75% cashback offer — the first 250 members to upload ten qualifying videos." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/promo</span></div>
+          <img src="img/10-promo.webp" alt="The 75% cashback offer: 250 places, each paid back once ten videos are approved." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>The 75% cashback offer</b> — the first 250 members to upload ten qualifying videos.</figcaption>
+        <figcaption><b>The 75% cashback offer:</b> 250 places, each paid back once ten videos are approved.</figcaption>
       </figure>
 
       <p class="lede">
@@ -1031,28 +1046,34 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/launch</span></div>
-          <img src="img/10b-launch.webp" alt="The pre-launch page: your coming-soon banner, your printed sign-up form and the artwork wall." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/launch</span></div>
+          <img src="img/10b-launch.webp" alt="The pre-launch page, opening with your coming-soon banner." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>Your launch artwork, in one place</b> — banner, sign-up form and the artwork wall.</figcaption>
+        <figcaption><b>The pre-launch page</b>, opening with your coming-soon banner. The sign-up form
+        and the artwork wall follow below.</figcaption>
       </figure>
       <p class="lede">
-        Your own marketing artwork, shown exactly as you designed it, with nothing re-written.
+        Somewhere to send people before opening day: a sign-up form, the giveaway, and your
+        own artwork shown exactly as you designed it.
       </p>
       <ol class="walk">
-        <li><b>The coming-soon banner.</b> One of your banners across the top.</li>
-        <li><b>The sign-up form.</b> A short form: name, email and an 18+ tick. Your printed form sits underneath for reference. In this prototype nothing is collected or sent.</li>
-        <li><b>The giveaway.</b> Your 31-membership draw posters (20 Newbie, 10 Junior, 1 Expert).</li>
-        <li><b>The artwork wall.</b> Twenty banners, thirty series posters and all forty giveaway posters, each opening full size. Banners and posters also appear on the home page, the awards page, the gallery, the series page and the opening-campaign page.</li>
+        <li><b>The coming-soon banner.</b> One of your banners across the top, with a way through to a second page, <em>See the
+        pre-launch site</em>, which carries your fuller coming-soon wording and the
+        membership options.</li>
+        <li><b>The sign-up form.</b> Six details, all required: first name, last name, email, date of birth, phone and
+        country. Below them, two optional choices: which membership they fancy, and
+        whether they want to compete. In this prototype nothing is collected or
+        sent.</li>
+        <li><b>The giveaway.</b> The draw for 31 memberships (20 Newbie, 10 Junior, 1 Expert). Signing up enters it.</li>
+        <li><b>The artwork wall.</b> More than eleven hundred of your pictures, sorted into twelve groups, each one
+        opening large and ready to download.</li>
       </ol>
       <div class="note">
-        <strong>Two changes we have made in the prototype, for you to settle with your lawyer.</strong>
-        Your giveaway posters say <em>Like, Share, Follow</em>; social platforms generally forbid
-        making a share a condition of entry, so entry here is the site form, or a like plus a comment,
-        with no sharing or tagging. And your printed form asks for date of birth and a postal address,
-        which is more than a waiting list needs under the Privacy Act, so the form here asks only for name,
-        email and a tick to say the person is 18 or over, and a postal address is asked only of a winner.
-        Your original form is kept on the page for reference.
+        <strong>Two choices worth knowing about.</strong> Entry to the giveaway is the site
+        form, or a like plus a comment. Sharing and following are never a condition
+        of entering. And the form asks for a date of birth to confirm the person is
+        18 or over, but not for a postal address: only a winner is asked for that,
+        after the draw.
       </div>
     </section>
 
@@ -1065,14 +1086,14 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/challenges</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/challenges</span></div>
           <img src="img/10c-challenges.webp" alt="The Challenge Wall: one hundred numbered tiles, twenty to each book." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>All one hundred, at a glance</b> — fifteen open to read, the rest sealed.</figcaption>
       </figure>
       <p class="lede">Every activity from your five books as a numbered tile, so a visitor can see how much is in the series without being given the book.</p>
       <ol class="walk">
-        <li><b>Open and sealed.</b> The first three activities of each book open and read word for word from your books. The other eighty-five show a lock.</li>
+        <li><b>Open and sealed.</b> The first three activities of each book open to read, in your own words. The other eighty-five show a lock.</li>
         <li><b>By volume.</b> Filter to one book, with a way straight to buying it.</li>
         <li><b>Spin the Antics</b> on the pre-launch page draws one of the open activities at random.</li>
       </ol>
@@ -1087,12 +1108,13 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/duel</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/duel</span></div>
           <img src="img/10d-duel.webp" alt="Head to Head: two entries side by side, tap the one you would vote for." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>Five quick rounds</b> — a taste of how voting feels, before anyone has joined.</figcaption>
       </figure>
-      <p class="lede">A small game for visitors: two free-to-watch entries, one pick, five rounds, then a tally.</p>
+      <p class="lede">A small game for visitors: two free-to-watch entries, one pick, five rounds, then a tally of which picks were
+        the crowd favourite.</p>
       <ol class="walk">
         <li><b>Nothing is recorded.</b> It is a taster only; real votes need a member account and respect the daily allowance.</li>
         <li><b>It points onward</b> to the gallery and to joining.</li>
@@ -1108,17 +1130,19 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/quiz</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/quiz</span></div>
           <img src="img/10e-quiz.webp" alt="Three questions that recommend a membership tier." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>Three questions, one answer</b> — worked out from the live price table.</figcaption>
       </figure>
-      <p class="lede">Because eight tiers is a lot to choose between, a short quiz recommends one.</p>
+      <p class="lede">Because eight options is a lot to choose between, a short quiz recommends one. It
+        asks which videos, what they want to do, and for how long.</p>
       <ol class="walk">
         <li><b>It reads the price table</b>, so it can never disagree with the memberships page.</li>
-        <li><b>It says why.</b> Where two six-month tiers cover the same period it recommends the cheaper one for that division and shows both totals.</li>
+        <li><b>It says why.</b> Somebody who wants to comment but only fancies a month is told
+        that commenting starts at Expert, and that Expert runs for a full year.</li>
       </ol>
-      <div class="note"><strong>Worth knowing.</strong> That last point is the dominated-tier question from before: in the Blokes division Advanced costs less than Intermediate for the same six months, and in the Gals division it is the other way round. The quiz simply follows your numbers; if you change the prices it changes with them.</div>
+      <div class="note"><strong>Worth knowing.</strong> The quiz simply follows your numbers. If you change a price or a term, its answers change with them.</div>
     </section>
 
     <!-- ---------------- ABOUT ---------------- -->
@@ -1130,7 +1154,7 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/about</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/about</span></div>
           <img src="img/11-about.webp" alt="The story — your own words, given room to breathe." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>The story</b> — your own words, given room to breathe.</figcaption>
@@ -1142,25 +1166,25 @@ footer.end{
       </p>
 
       <p>
-        The About copy, the taglines and the framing of the two award shows came from you
-        essentially intact. What the page adds is structure: the story first, then what
-        makes the platform different, then the two shows presented as two stages under one
-        roof, then the division mechanics, then the community numbers.
+        The About copy, the story, the mission and the vision came from you essentially
+        intact. What the page adds is structure: why Appendage Antics exists, how to
+        get involved, the story behind it, then one title with two divisions, then
+        how the competition works.
       </p>
 
       <p>
-        The two-shows section is the one that needed the most thought. The Blokes and Gals
-        shows are genuinely separate ceremonies with separate branding, and they are also
-        both part of one competition with one set of overall honours. The page presents them
-        side by side as equals under a shared umbrella, so neither reads as the main event
-        and the other as an afterthought.
+        The divisions section is the one that needed the most thought. Blokes and Gals each
+        have their own host, their own ladder and their own placings, and they are
+        also one competition, under one title, with one Overall Champion. The page
+        presents them side by side as equals, so neither reads as the main event and
+        the other as an afterthought.
       </p>
 
       <div class="note">
-        <strong>The New Zealand flavour is a guess.</strong> The invented members, places
-        and turns of phrase lean local. If you are aiming wider than New Zealand, that is a
-        find-and-replace rather than a rebuild — but it is worth deciding early, because it
-        runs through the tone everywhere.
+        <strong>The New Zealand flavour is deliberate.</strong> Your own story says
+        <em>Proudly founded in New Zealand</em>, so the invented members, places and
+        turns of phrase lean local. The sign-up form puts New Zealand and Australia
+        first, and shows everywhere else as opening later.
       </div>
     </section>
 
@@ -1173,7 +1197,7 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/faq</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/faq</span></div>
           <img src="img/12-faq.webp" alt="The questions that stop a sale, answered before support has to." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>The questions that stop a sale</b>, answered before support has to.</figcaption>
@@ -1193,8 +1217,7 @@ footer.end{
 
       <p>
         So the answers are specific rather than reassuring. What the Private Division does
-        and does not hide, who can see an entry, what happens to footage that is not
-        approved, and what the non-explicit rule means in practice.
+        and does not hide, who can see an entry, what happens after an upload, and what the non-explicit rule means in practice.
       </p>
     </section>
 
@@ -1207,29 +1230,28 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/contact</span></div>
-          <img src="img/13-contact.webp" alt="Every route in, with its response time stated up front." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/contact</span></div>
+          <img src="img/13-contact.webp" alt="The enquiry form, with the desk's contact details beside it." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>Every route in, with its response time</b> stated up front.</figcaption>
+        <figcaption><b>The enquiry form</b>, with the desk's contact details beside it.</figcaption>
       </figure>
 
       <p class="lede">
-        A contact form, a set of categories, and — unusually — a published response target
-        against each one.
+        A contact form, fifteen topics to choose from, and a promise that every message
+        becomes a numbered ticket.
       </p>
 
       <p>
-        Most contact pages promise to get back to you soon. This one states how soon, per
-        category, and says the clock starts when the ticket is created. That is a commitment
-        rather than a pleasantry, and it is worth understanding as one: it is visible on the
-        staff side too, where the support desk is measured against the same targets.
+        The topics do quiet work. A payment problem, a privacy request and a complaint need
+        different people and different urgency, and asking the sender to choose
+        means the message arrives already sorted. The support desk in the Control
+        Room uses the same fifteen, so nothing is re-filed on the way through.
       </p>
 
       <div class="note">
-        <strong>Something to decide before launch.</strong> Published response targets are
-        excellent for conversion and unforgiving in practice. They are only worth keeping if
-        there is someone to meet them — which is one of the staffing realities the Control
-        Room section makes concrete.
+        <strong>What the page does not promise.</strong> It gives no reply times. Staff have
+        targets for each kind of ticket and can see them on their own desk, but a
+        published promise is only worth making once there is someone to keep it.
       </div>
     </section>
 
@@ -1242,15 +1264,15 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/legal</span></div>
-          <img src="img/14-legal-hub.webp" alt="Twenty-one documents, grouped by what they govern." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/legal</span></div>
+          <img src="img/14-legal-hub.webp" alt="The legal library: seventeen documents, in six groups." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>Twenty-one documents</b>, grouped by what they govern.</figcaption>
+        <figcaption><b>The legal library:</b> seventeen documents, in six groups.</figcaption>
       </figure>
 
       <p class="lede">
-        Terms, privacy, content rules, competition terms, complaints, data handling,
-        takedowns — twenty-one documents, organised by what they actually govern rather than
+        Terms, privacy, content rules, competition terms, complaints, data handling:
+        seventeen documents, organised by what they actually govern rather than
         dumped in a footer list.
       </p>
 
@@ -1264,25 +1286,25 @@ footer.end{
 
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/legal/competition-terms</span></div>
-          <img src="img/14-legal-doc.webp" alt="A single legal document — the Competition Terms — showing its structure and its prototype disclaimer." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/legal/competition-terms</span></div>
+          <img src="img/14-legal-doc.webp" alt="A single legal document, the Competition Terms, showing its structure and its prototype disclaimer." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>One document opened.</b> The Competition Terms — carrying the competition period, the closing date, the prize schedule and the disclaimer at the top.</figcaption>
+        <figcaption><b>One document opened.</b> The Competition Terms, with the placeholder disclaimer at the top and the clauses laid out below it.</figcaption>
       </figure>
 
       <div class="note is-gold">
-        <strong>Read the disclaimer at the top of every document, and keep it.</strong> Each
-        one states plainly that it is placeholder wording pending legal review, not
-        enforceable text. It would be very easy — and genuinely dangerous — for a prototype
+        <strong>Read the disclaimer at the top of every document, and keep it.</strong> Each one states plainly that it is placeholder wording written for this prototype,
+        not enforceable text, and it stays that way until the final legal wording
+        goes in. It would be very easy — and genuinely dangerous — for a prototype
         to ship convincing-looking legal documents that nobody qualified has ever read.
         These say what they are. That honesty is a feature, and both independent reviewers
         of this build singled it out.
       </div>
 
       <p>
-        What the documents give you is the <em>structure</em>: every policy a platform like
-        this needs, each with a scope and a shape, ready to hand to a lawyer as a brief
-        rather than a blank page.
+        What the documents give you is the <em>structure</em>: each policy with a scope, a
+        shape and a place on the site, plus a record of which ones a member accepts
+        and when. The final wording drops into that frame without moving anything.
       </p>
     </section>
 
@@ -1295,10 +1317,10 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/register</span></div>
-          <img src="img/15-register.webp" alt="Two accounts per purchase — the rule is explained where it applies, not buried in terms." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/register</span></div>
+          <img src="img/15-register.webp" alt="Three short steps: your details, a check that you are an adult, then the membership you want." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>Two accounts per purchase</b> — the rule is explained where it applies, not buried in terms.</figcaption>
+        <figcaption><b>Three short steps:</b> your details, a check that you are an adult, then the membership you want.</figcaption>
       </figure>
 
       <p class="lede">
@@ -1306,11 +1328,10 @@ footer.end{
       </p>
 
       <p>
-        Your two-accounts-per-purchase mechanic is a good idea — it is how a solo buyer
+        One Volume One purchase allows two competition accounts. It is a good idea: it is how a solo buyer
         brings a partner or a mate in, and it doubles the population without doubling the
-        marketing. But it is unusual enough that a new member will not assume it. So it is
-        explained at the point of signing up, not left in the terms for someone to discover
-        six weeks later when they wonder why they are paying twice.
+        marketing. But it is unusual enough that a new member will not assume it. So it is explained on the last step of signing up, not left in the terms for someone
+        to discover six weeks later after buying a second book they did not need.
       </p>
 
       <p>
@@ -1322,7 +1343,7 @@ footer.end{
 
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/login</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/login</span></div>
           <img src="img/15-login.webp" alt="The sign-in screen." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>Signing in.</b> Deliberately plain — and it remembers where the member was trying to go.</figcaption>
@@ -1330,9 +1351,8 @@ footer.end{
 
       <div class="note">
         <strong>No real accounts exist.</strong> Signing in creates a demonstration session
-        so the Members' Lounge can be explored; nothing is stored anywhere and no password
-        is ever checked. Identity and age verification on a live R18 platform would go
-        through a third-party provider.
+        so the Members' Lounge can be explored; it ends when the browser tab closes, and no password is ever checked. Age is a tick
+        box here. The real check comes with the real site.
       </div>
     </section>
 
@@ -1345,10 +1365,10 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/memberships</span></div>
-          <img src="img/16-cart.webp" alt="A slide-over, not a page. Adding something never costs the visitor their place." width="1800" height="1125" loading="lazy" decoding="async">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/books</span></div>
+          <img src="img/16-cart.webp" alt="A slide-over, not a page. Adding a book never costs the visitor their place." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
-        <figcaption><b>A slide-over, not a page.</b> Adding something never costs the visitor their place.</figcaption>
+        <figcaption><b>A slide-over, not a page.</b> Adding a book never costs the visitor their place.</figcaption>
       </figure>
 
       <p class="lede">
@@ -1366,8 +1386,9 @@ footer.end{
       <p>
         It also handles the one case that would otherwise cause disputes — a cart containing
         both a one-off book purchase and a recurring membership. Those are billed in
-        completely different ways, and the drawer separates them and states the terms of
-        each rather than showing a single total that quietly means two different things.
+        completely different ways, and the drawer states what is due today, what follows each month and what the full
+        term comes to, rather than showing a single total that quietly means two
+        different things.
       </p>
     </section>
 
@@ -1380,7 +1401,7 @@ footer.end{
       </div>
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/no-such-page</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/no-such-page</span></div>
           <img src="img/17-404.webp" alt="Even the dead end is on-brand, and offers a way back rather than a shrug." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>Even the dead end is on-brand</b>, and offers a way back rather than a shrug.</figcaption>
@@ -1393,7 +1414,7 @@ footer.end{
       <p>
         Worth thirty seconds of your attention for one reason: it is the page a visitor
         sees when something has gone wrong, which makes it the page most likely to end a
-        visit. An error that is funny and offers three obvious ways onward recovers people
+        visit. An error that is funny and offers six obvious ways onward recovers people
         that a blank "not found" loses.
       </p>
     </section>
@@ -1432,7 +1453,7 @@ footer.end{
 
       <figure class="shot">
         <div class="frame">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard</span></div>
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard</span></div>
           <img src="img/18-dashboard.webp" alt="The lounge, opened. Sidebar on the left, the member's standing across the top — and the site's own navigation still there above it." width="1800" height="1125" loading="lazy" decoding="async">
         </div>
         <figcaption><b>The lounge, opened.</b> Sidebar on the left, the member's standing across the top — and the site's own navigation still there above it.</figcaption>
@@ -1447,20 +1468,21 @@ footer.end{
 
       <p>
         The top of the page answers the three questions a member actually opens the site
-        with: where am I ranked, how am I tracking against the campaign, and is there
-        anything waiting for me.
+        with: where am I ranked, how am I tracking against the campaign, and is there anything waiting for me. A strip near the top lets you view the lounge as
+        any of the eight tiers, which is there for this prototype only.
       </p>
 
       <div class="note">
-        <strong>A deliberate choice about emptiness.</strong> A brand-new member sees a
-        dashboard with real structure and honest zeroes, not a wall of fake activity.
-        Every empty state says what will fill it and how to make that happen.
+        <strong>A deliberate choice about emptiness.</strong> Join as a brand new member and these pages show your own record, which is empty
+        because you have only just arrived. To see them full, use Log In with any email address and
+        any password of six characters or more. That opens the record of one invented member,
+        CaptainCourgette.
       </div>
 
       <p>
-        The sidebar beside it is the map of everything a membership includes. Fifteen
-        destinations is a lot, so they are grouped by what a member came to do — compete,
-        watch and vote, read, or manage their account — rather than listed alphabetically.
+        The sidebar beside it is the map of everything a membership includes. Fifteen destinations is a lot, so they sit in one plain list with the same few words
+        and the same place on every page, and Notifications carries a count when
+        something is new.
       </p>
 
       <p>
@@ -1476,9 +1498,9 @@ footer.end{
       <div class="sect-head"><div class="sect-num">20</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>Upload an entry</h2><span class="route">/upload</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/upload</span></div>
-        <img src="img/19-upload.webp" alt="The submission flow, including the choice between the two entry routes." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>The submission flow</b>, including the choice between the two entry routes.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/upload</span></div>
+        <img src="img/19-upload.webp" alt="The submission flow: one entry, made of two files." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>The submission flow:</b> one entry, made of two files.</figcaption></figure>
 
       <p class="lede">
         The single most important screen in the lounge, because a platform whose upload
@@ -1486,23 +1508,28 @@ footer.end{
       </p>
 
       <p>
-        There are two ways to enter, and the page makes a member choose deliberately
-        between them rather than defaulting into one. They can submit a finished, edited
-        video ready to go live — or they can send raw footage to your editing desk and have
-        it cut for them. Those go to entirely different places, are handled by different
-        people, and one of them costs money.
+        Every entry is two files under one reference. The original goes into private storage
+        and is only ever used for checking. The privacy edit, with faces, tattoos,
+        number plates and anything else identifying covered up, is the one people
+        see. A member can make that edit themselves or pay your editing desk to do
+        it, and the page makes them choose deliberately.
       </p>
 
       <ol class="walk">
-        <li><b>Which challenge.</b> Picked from the volume, so the entry is tied to a real brief rather than free-form.</li>
-        <li><b>Which route</b> — finished cut, or raw footage to the editing desk.</li>
-        <li><b>Division.</b> Public or Private, decided per entry.</li>
-        <li><b>The rules, restated at the point of upload</b> — own footage, verified adult, nothing explicit. This is the last moment before a member commits, and the cheapest place to prevent a rejection.</li>
-        <li><b>What happens next.</b> Moderation, then approval, then live — with the expected timeline stated so nobody is left refreshing.</li>
+        <li><b>The original.</b> Which Volume One challenge it answers, a title, three
+        declarations to tick, then the unedited file.</li>
+        <li><b>The privacy edit.</b> Their own edited version, or an order for the editing
+        desk, with a checklist of what has been covered.</li>
+        
+        <li><b>The declarations</b>, restated before anything is lodged. This is the last
+        moment before a member commits, and the cheapest place to prevent a
+        rejection.</li>
+        <li><b>What happens next.</b> The entry gets a reference number, and the page sets
+        out what the moderators do with each file so nobody is left refreshing.</li>
       </ol>
 
       <div class="note is-gold">
-        <strong>Eligibility bites here.</strong> A first upload requires proof of purchase.
+        <strong>Eligibility bites here.</strong> Uploading needs a competition entry, Platinum or Secret Platinum, and proof of purchase.
         That is not decoration — it is what makes "buy the book to enter" a real rule rather
         than an honour system, and it is why the Proof of Purchase screen exists further
         down this list.
@@ -1514,9 +1541,9 @@ footer.end{
       <div class="sect-head"><div class="sect-num">21</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>Campaign progress</h2><span class="route">/dashboard/campaign</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/campaign</span></div>
-        <img src="img/20-campaign.webp" alt="Ten videos to cashback, tracked honestly." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>Ten videos to cashback</b>, tracked honestly.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/campaign</span></div>
+        <img src="img/20-campaign.webp" alt="The campaign from inside the lounge: seven approved, three to go." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>The campaign from inside the lounge:</b> seven approved, three to go.</figcaption></figure>
 
       <p class="lede">
         The launch offer seen from the inside: how many of your ten have been approved, and
@@ -1531,8 +1558,8 @@ footer.end{
       </p>
 
       <p>
-        It also shows the campaign's own limit — the offer is capped at the first 250
-        qualifying members — so a member can see whether places remain before investing the
+        It also shows the campaign's own limit: the offer is capped at 250 places, and one is held from the moment a member
+        registers for it, so a member can see whether places remain before investing the
         effort. Discovering that after the tenth upload would be the worst possible moment.
       </p>
 
@@ -1549,7 +1576,7 @@ footer.end{
       <div class="sect-head"><div class="sect-num">22</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>My Rankings</h2><span class="route">/dashboard/rankings</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/rankings</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/rankings</span></div>
         <img src="img/21-rankings.webp" alt="Personal standing — not the public ladder re-skinned." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>Personal standing</b> — not the public ladder re-skinned.</figcaption></figure>
 
@@ -1559,15 +1586,13 @@ footer.end{
 
       <p>
         This deliberately is not the public leaderboard with a highlight on one row. That
-        page answers "who is winning"; this one answers "how am I doing", which is a
-        different question with different useful answers — their trajectory over time,
-        their standing within their own division and category, and the gap to the place
-        above.
+        page answers "who is winning"; this one answers "how am I doing", which is a different question with different useful answers: this week's place
+        against last week's, their standing within their own division and category,
+        and the gap to the place above.
       </p>
 
       <p>
-        That last number is the one members actually act on. "You are 40 votes off fourth"
-        produces another upload. A rank on its own produces a shrug.
+        That last number is the one members actually act on. "You are 0.2 panel points off third" produces another upload. A rank on its own produces a shrug.
       </p>
     </section>
 
@@ -1576,9 +1601,9 @@ footer.end{
       <div class="sect-head"><div class="sect-num">23</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>My Entries</h2><span class="route">/dashboard/entries</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/entries</span></div>
-        <img src="img/22-entries.webp" alt="Every submission and where it stands in the review process." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>Every submission and where it stands</b> in the review process.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/entries</span></div>
+        <img src="img/22-entries.webp" alt="The totals, the category limits, then every submission and where it stands." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>The totals, the category limits</b>, then every submission and where it stands.</figcaption></figure>
 
       <p class="lede">
         Every entry this member has submitted, with its current status and its performance.
@@ -1604,9 +1629,9 @@ footer.end{
       <div class="sect-head"><div class="sect-num">24</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>My Votes</h2><span class="route">/dashboard/votes</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/votes</span></div>
-        <img src="img/23-votes.webp" alt="What they have backed, and how those entries went on to do." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>What they have backed</b>, and how those entries went on to do.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/votes</span></div>
+        <img src="img/23-votes.webp" alt="Today's allowance, and how many votes a day each tier gets." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>Today's allowance</b>, and how many votes a day each tier gets.</figcaption></figure>
 
       <p class="lede">
         Voting is a tier perk, it is rationed daily, and this is where a member sees both
@@ -1615,13 +1640,12 @@ footer.end{
 
       <p>
         The daily allowance sits at the top: how many votes this member has left today, and
-        when it resets. Capping votes is what stops the competition being decided by whoever
-        is most bored, and a visible allowance turns that constraint into part of the game
+        when it resets. Capping votes is what stops the tally being run up by whoever is most bored, and a visible allowance turns that constraint into part of the game
         — a member with three votes left spends them thoughtfully.
       </p>
 
       <p>
-        Below it, the entries they have backed and how those have gone on to place. It is a
+        Below it, the entries they have backed, each with the votes it has now. It is a
         small pleasure and a real retention hook: people enjoy having spotted a winner early,
         and this is the page that lets them prove it.
       </p>
@@ -1632,12 +1656,12 @@ footer.end{
       <div class="sect-head"><div class="sect-num">25</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>My Comments</h2><span class="route">/dashboard/comments</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/comments</span></div>
-        <img src="img/24-comments.webp" alt="Their own voice on the platform, in one place." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>Their own voice on the platform</b>, in one place.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/comments</span></div>
+        <img src="img/24-comments.webp" alt="A clean slate here, with the replies to this member's own entry just below." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>A clean slate here</b>, with the replies to this member's own entry just below.</figcaption></figure>
 
       <p class="lede">
-        Everything this member has said publicly, and everything said back to them.
+        Everything this member has said publicly, and what people are saying about their own entry.
       </p>
 
       <p>
@@ -1648,8 +1672,7 @@ footer.end{
       </p>
 
       <p>
-        It is also the natural place to manage one's own footprint: delete a comment,
-        follow a thread, and see what has been moderated and why.
+        It is also the natural place to manage one's own footprint: a comment posted on an entry is listed here, and the member can remove it.
       </p>
     </section>
 
@@ -1658,7 +1681,7 @@ footer.end{
       <div class="sect-head"><div class="sect-num">26</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>My Library</h2><span class="route">/dashboard/library</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/library</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/library</span></div>
         <img src="img/25-library.webp" alt="The e-books they own, and how they read them." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>The e-books they own</b>, and how they read them.</figcaption></figure>
 
@@ -1669,15 +1692,14 @@ footer.end{
       <p>
         Selling an e-book is only half the job; delivering it reliably for years is the
         other half, and it is where small operations most often come unstuck. This page is
-        the answer to every "I bought this and can't find it" email — the library is always
-        there, always current, and re-sending access is one click rather than a support
+        the answer to every "I bought this and can't find it" email — the library is always there, it shows how many downloads are left and when each link
+        runs out, and re-sending access is one click rather than a support
         conversation.
       </p>
 
       <div class="note">
-        <strong>Honest about the mechanics.</strong> The download buttons explain that a
-        real build would hand the request to a storage provider to sign a short-lived link
-        rather than serving a file directly. That is how you sell an e-book without it
+        <strong>Honest about the mechanics.</strong> A note on the page explains that a real build would hand the request to a storage
+        provider to sign a short-lived link rather than serving a file directly. That is how you sell an e-book without it
         immediately appearing elsewhere for free, and it is worth seeing named rather than
         assumed.
       </div>
@@ -1688,19 +1710,19 @@ footer.end{
       <div class="sect-head"><div class="sect-num">27</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>Editing Orders</h2><span class="route">/dashboard/editing</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/editing</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/editing</span></div>
         <img src="img/26-editing.webp" alt="The paid editing service, tracked from order to delivery." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>The paid editing service</b>, tracked from order to delivery.</figcaption></figure>
 
       <p class="lede">
-        For members who send raw footage rather than a finished cut — the order, the proof,
-        and the sign-off.
+        For members who would rather have the privacy edit done for them: the order, the
+        proof, and the sign-off.
       </p>
 
       <p>
         This is a real revenue line and, quietly, one of the more interesting parts of the
-        proposition. Plenty of people will happily film something and have no idea how to
-        edit it; charging to do that for them removes the single biggest barrier to entry
+        proposition. Plenty of people will happily film something and have no idea how to hide a face or
+        a number plate; charging to do that for them removes the single biggest barrier to entry
         and earns money doing it.
       </p>
 
@@ -1717,7 +1739,7 @@ footer.end{
       <div class="sect-head"><div class="sect-num">28</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>My Membership</h2><span class="route">/dashboard/membership</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/membership</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/membership</span></div>
         <img src="img/27-membership.webp" alt="Their tier, their perks, and what upgrading would give them." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>Their tier, their perks, and what upgrading would give them.</b></figcaption></figure>
 
@@ -1727,8 +1749,8 @@ footer.end{
       </p>
 
       <p>
-        The page lists the perks currently in force rather than the tier's marketing
-        summary — including any that are inactive and why. A member who believes they are
+        The page lists what the tier allows rather than its marketing summary, with the
+        things it does not include struck through beside them. A member who believes they are
         owed something they are not is a dispute waiting to happen, and the fix is showing
         the real state rather than the brochure.
       </p>
@@ -1741,8 +1763,8 @@ footer.end{
 
       <div class="note">
         <strong>Cancelling is here too, and it is not hidden.</strong> Burying cancellation
-        wins a month of revenue and costs a chargeback plus a review. It asks for
-        confirmation, states when access actually ends, and lets them go.
+        wins a month of revenue and costs a chargeback plus a review. The page says access runs to the end of the period already paid for, asks for
+        confirmation, and lets them go.
       </div>
     </section>
 
@@ -1751,7 +1773,7 @@ footer.end{
       <div class="sect-head"><div class="sect-num">29</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>Payment History</h2><span class="route">/dashboard/payments</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/payments</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/payments</span></div>
         <img src="img/28-payments.webp" alt="Every charge, itemised — the page that prevents support tickets." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>Every charge, itemised</b> — the page that prevents support tickets.</figcaption></figure>
 
@@ -1767,9 +1789,8 @@ footer.end{
       </p>
 
       <div class="note">
-        <strong>Straight about receipts.</strong> The download control explains that no
-        receipt file exists in the prototype and that a real build would generate a PDF
-        from the payment record. Offering a button that silently does nothing is exactly
+        <strong>Straight about receipts.</strong> The download buttons are switched off, and a line under the table says no receipt
+        file exists yet to hand over. Offering a button that silently does nothing is exactly
         the kind of small dishonesty that makes a demo feel unreliable.
       </div>
     </section>
@@ -1779,7 +1800,7 @@ footer.end{
       <div class="sect-head"><div class="sect-num">30</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>Proof of Purchase</h2><span class="route">/dashboard/proof</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/proof</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/proof</span></div>
         <img src="img/29-proof.webp" alt="The receipt that unlocks entry — required before a first upload counts." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>The receipt that unlocks entry</b> — required before a first upload counts.</figcaption></figure>
 
@@ -1814,25 +1835,25 @@ footer.end{
       <div class="sect-head"><div class="sect-num">31</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>Notifications</h2><span class="route">/dashboard/notifications</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/notifications</span></div>
-        <img src="img/30-notifications.webp" alt="Approvals, votes, rank changes and staff messages, in one stream." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>Approvals, votes, rank changes and staff messages</b>, in one stream.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/notifications</span></div>
+        <img src="img/30-notifications.webp" alt="Rank changes, new comments, cashback progress and unused votes, in one stream." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>Rank changes, new comments, cashback progress and unused votes</b>, in one stream.</figcaption></figure>
 
       <p class="lede">
         One stream for everything that has happened to this member since they last looked.
       </p>
 
       <p>
-        Entry approved, entry rejected, someone voted, someone replied, rank moved, staff
-        got in touch. These are the events that bring people back, and collecting them in
+        The rank moved, someone commented on their entry, the cashback got closer, today's
+        votes are still unspent, the giveaway draw is coming. These are the events that bring people back, and collecting them in
         one place means a member has a single thing to check rather than four pages to
         sweep.
       </p>
 
       <p>
-        Rejections are included and explained rather than delivered silently. A member whose
-        entry was declined without a reason assumes bias; one who is told which rule it fell
-        foul of usually just refilms it.
+        Every line is worked out from the member's own numbers, and each one opens the page
+        it is talking about. A badge that counts things that are not there teaches
+        people to ignore it; this one clears when they have looked.
       </p>
     </section>
 
@@ -1841,9 +1862,10 @@ footer.end{
       <div class="sect-head"><div class="sect-num">32</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>My Profile</h2><span class="route">/dashboard/profile</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/profile</span></div>
-        <img src="img/31-profile.webp" alt="The public face — screen name, division, and what others can see." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>The public face</b> — screen name, division, and what others can see.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/profile</span></div>
+        <img src="img/31-profile.webp" alt="The member's own Antics Card, which they can save as a picture." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>The member's own Antics Card</b>, which they can save as a picture. The public
+        details follow below.</figcaption></figure>
 
       <p class="lede">
         The identity a member presents to everyone else, and precise control over how much
@@ -1869,9 +1891,9 @@ footer.end{
       <div class="sect-head"><div class="sect-num">33</div>
       <div><div class="eyebrow">Part two · the Members' Lounge</div><h2>Settings</h2><span class="route">/dashboard/settings</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/dashboard/settings</span></div>
-        <img src="img/32-settings.webp" alt="Privacy, email preferences and account control, including leaving." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>Privacy, email preferences and account control</b>, including leaving.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/dashboard/settings</span></div>
+        <img src="img/32-settings.webp" alt="Settings, opening with a record of every document the member has agreed to." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>Settings</b>, opening with a record of every document the member has agreed to.</figcaption></figure>
 
       <p class="lede">
         Account, privacy, notifications, and the serious options — grouped so the serious
@@ -1879,9 +1901,11 @@ footer.end{
       </p>
 
       <p>
-        Everyday settings sit at the top: email address, password, which notifications to
-        receive, what appears publicly. Below them, deliberately separated, the decisions
-        that are hard to undo — deactivating, deleting, and requesting a copy of one's data.
+        What the member has agreed to comes first, with the version and the date, then
+        marketing and which emails to receive, then password and signed-in devices.
+        After those come the privacy requests: a copy of their data, a correction,
+        or a deletion. Closing the account sits at the very bottom, in a section of
+        its own.
       </p>
 
       <p>
@@ -1917,7 +1941,7 @@ footer.end{
       </p>
 
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin</span></div>
         <img src="img/33-admin-home.webp" alt="The operational dashboard. Quieter than the public site by design — this is a tool, not a shopfront." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>The operational dashboard.</b> Quieter than the public site by design — this is a tool, not a shopfront.</figcaption></figure>
 
@@ -1942,9 +1966,9 @@ footer.end{
       </p>
 
       <div class="note">
-        <strong>One honest note carried across every staff screen.</strong> Decisions taken
-        here — approvals, rejections, sign-offs — are demonstrations. Nothing is saved, and
-        the screens say so rather than appearing to record something they do not. It is the
+        <strong>One honest note carried across every staff screen.</strong> Decisions taken here are demonstrations. Moderation rulings last until the browser
+        tab closes, everything else resets when you leave the page, and the screens
+        say so rather than appearing to record something they do not. It is the
         difference between showing how the tool would work and pretending it already does.
       </div>
     </section>
@@ -1954,25 +1978,23 @@ footer.end{
       <div class="sect-head"><div class="sect-num">35</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Members</h2><span class="route">/admin/users</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/users</span></div>
-        <img src="img/34-admin-users.webp" alt="The member register — tier, division, standing and history." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>The member register</b> — tier, division, standing and history.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/users</span></div>
+        <img src="img/34-admin-users.webp" alt="The member register: division, tier, status, joining date and spend." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>The member register:</b> division, tier, status, joining date and spend.</figcaption></figure>
 
       <p class="lede">
-        Everyone on the platform, searchable, with the full picture of any one of them a
-        click away.
+        The member list, searchable, with the key facts about any one of them a click away.
       </p>
 
       <p>
-        The list gives the operational essentials — screen name, tier, division, status,
-        activity. Opening a member gives the rest: their entries, their payments, their
-        reports, their history with the platform.
+        The list gives the operational essentials: screen name, email, division, tier, status, joining date and spend. Opening a member
+        gives the rest: where they rank, whether their age has been checked, and
+        their Season One entry.
       </p>
 
       <p>
-        That detail view is what makes a support conversation possible. Answering "why was
-        my entry rejected and why can't I vote" requires seeing everything about one person
-        at once, and hunting across five screens to assemble it is how support queues grow.
+        That detail view is what makes a support conversation possible. Answering "why can't I vote" means seeing the tier, the status and the age check
+        together, and hunting across five screens to assemble it is how support queues grow.
       </p>
     </section>
 
@@ -1981,7 +2003,7 @@ footer.end{
       <div class="sect-head"><div class="sect-num">36</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Moderation queue</h2><span class="route">/admin/moderation</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/moderation</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/moderation</span></div>
         <img src="img/35-admin-moderation.webp" alt="Every upload, reviewed before it goes live. The busiest desk in the building." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>Every upload, reviewed before it goes live.</b> The busiest desk in the building.</figcaption></figure>
 
@@ -1998,10 +2020,13 @@ footer.end{
       </p>
 
       <ol class="walk">
-        <li><b>The queue</b>, ordered by wait time, so nothing sits forgotten.</li>
-        <li><b>The entry in context</b> — which challenge, which member, which division, and their history.</li>
-        <li><b>Approve or reject with a reason</b>, since the reason is what the member is told and what an appeal is judged against.</li>
-        <li><b>An audit trail</b> — who decided what, and when.</li>
+        <li><b>The queue</b>, newest first, each entry showing how long ago it came in.</li>
+        <li><b>The entry in context:</b> which challenge, which member, which division, and both
+        files side by side with a seven-point privacy checklist.</li>
+        <li><b>Four answers, one click each:</b> approve, reject, request changes, or escalate.
+        Asking for changes matters most, because a missed number plate should mean a
+        re-cut, not a refusal.</li>
+        <li><b>A decision log</b> beside the queue, listing each ruling as it is made.</li>
       </ol>
 
       <div class="note is-gold">
@@ -2018,7 +2043,7 @@ footer.end{
       <div class="sect-head"><div class="sect-num">37</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Originals Vault</h2><span class="route">/admin/originals</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/originals</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/originals</span></div>
         <img src="img/36-admin-originals.webp" alt="Unedited source footage, held under stricter access than anything else on the platform." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>Unedited source footage</b>, held under stricter access than anything else on the platform.</figcaption></figure>
 
@@ -2028,9 +2053,10 @@ footer.end{
       </p>
 
       <p>
-        Members who use the editing service send in original footage. That material is more
-        sensitive than anything that ever reaches the gallery: it is unedited, uncensored,
-        and was handed over on the understanding that it would be cut before anyone saw it.
+        Every entry comes with its original footage. That material is more sensitive than
+        anything that ever reaches the gallery: it is unedited, uncensored, and was
+        handed over on the understanding that members would only ever see the edited
+        version.
       </p>
 
       <p>
@@ -2054,7 +2080,7 @@ footer.end{
       <div class="sect-head"><div class="sect-num">38</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Editing Desk</h2><span class="route">/admin/editing</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/editing</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/editing</span></div>
         <img src="img/37-admin-editing.webp" alt="Paid editing jobs from order through to delivered cut." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>Paid editing jobs</b> from order through to delivered cut.</figcaption></figure>
 
@@ -2064,8 +2090,9 @@ footer.end{
       </p>
 
       <p>
-        Each order moves through the same stages: received, assigned to an editor, cut,
-        sent to the member as a proof, and either approved or returned for revision. The
+        Each order moves from queued to in progress to delivered, with a named editor, a due
+        date and a priority. Along the way a proof goes to the member, who approves
+        it or sends it back. The
         member sees their half of that on their own Editing screen; this is the other half.
       </p>
 
@@ -2082,34 +2109,35 @@ footer.end{
       <div class="sect-head"><div class="sect-num">39</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Judging</h2><span class="route">/admin/judging</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/judging</span></div>
-        <img src="img/38-admin-judging.webp" alt="Your six criteria, scored consistently and auditably." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>Your six criteria</b>, scored consistently and auditably.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/judging</span></div>
+        <img src="img/38-admin-judging.webp" alt="The panel, who has declared a conflict, and the finalists' scores." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>The panel</b>, who has declared a conflict, and the finalists' scores.</figcaption></figure>
 
       <p class="lede">
-        Where entries are scored against your six judging criteria — and where the
+        Where entries are scored against your four judging criteria, and where the
         competition's credibility is either earned or lost.
       </p>
 
       <p>
-        Judges score each entry against the same six criteria, and the panel's scores are
-        recorded separately rather than merged into an unexplained number. With real money
+        Every finalist is scored on the same four things: skill, creativity, entertainment and originality. Each score is shown on its own beside
+        the panel average rather than merged into an unexplained number. With real money
         attached, "why did that one win" has to have an answer that survives being asked
         publicly by someone who came second.
       </p>
 
       <ol class="walk">
-        <li><b>Scoring against the six criteria</b>, per judge, per entry.</li>
+        <li><b>A score for each of the four criteria</b>, for every finalist.</li>
         <li><b>Recusal.</b> A judge with a connection to an entrant is recorded as recused rather than quietly skipping — a documented conflict is a defence, an undocumented one is an accusation.</li>
         <li><b>Sealing.</b> Scores are locked before results are published, so nothing can be adjusted after the outcome is known.</li>
-        <li><b>Panel scores held back</b> until the shortlist publishes, so early scores cannot steer the public vote.</li>
+        <li><b>The shortlist.</b> The top two in each division by panel score, ready to confirm for the gala.</li>
       </ol>
 
       <div class="note">
-        <strong>The combination that matters.</strong> Member votes and judge scores both
-        feed the result, and how they combine needs to be published and reproducible. Anyone
-        who can add up should be able to check the winner's total. That is stated on the
-        public leaderboard, not just held here.
+        <strong>One rule, said the same way everywhere.</strong> The final score is the
+        panel average, turned into a mark out of 100. Audience votes sit beside it
+        for everyone to see. Anyone who can add up should be able to check a
+        placing, and the public leaderboard and entry pages use the same scores as
+        this desk.
       </div>
     </section>
 
@@ -2118,7 +2146,7 @@ footer.end{
       <div class="sect-head"><div class="sect-num">40</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Prizes</h2><span class="route">/admin/prizes</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/prizes</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/prizes</span></div>
         <img src="img/39-admin-prizes.webp" alt="Award, verify, pay — with the verification steps shown before money moves." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>Award, verify, pay</b> — with the verification steps shown before money moves.</figcaption></figure>
 
@@ -2129,10 +2157,11 @@ footer.end{
 
       <p>
         Prizes are the promise the whole competition rests on, so this screen is built
-        around verification rather than celebration. Each pending prize shows how many
-        verification steps have been completed out of how many are required — eligibility,
-        identity, entry validity, no outstanding reports — and the payment does not proceed
-        until they are done.
+        around verification rather than celebration. Each pending prize shows how many of four steps are complete: identity rechecked,
+        declarations signed, tax documents in, payment recorded. Nothing reads as
+        paid until all four are done, and nothing can be paid while the panel has
+        yet to name a winner. Season One placings are held until 12 September 2026 and the
+        Grand Prize until 31 May 2028, so neither can be approved early.
       </p>
 
       <p>
@@ -2154,7 +2183,7 @@ footer.end{
       <div class="sect-head"><div class="sect-num">41</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Promotions</h2><span class="route">/admin/promos</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/promos</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/promos</span></div>
         <img src="img/40-admin-promos.webp" alt="The campaign machinery — who qualifies, who has been paid, what is left in the pool." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>The campaign machinery</b> — who qualifies, who has been paid, what is left in the pool.</figcaption></figure>
 
@@ -2164,15 +2193,12 @@ footer.end{
       </p>
 
       <p>
-        The cashback campaign is a queue with a hard limit: the first 250 qualifying
-        members. That means someone has to know, at any moment, exactly how many places are
-        left and who is next in line — and it has to be the same number members are being
+        The cashback campaign is a queue with a hard limit: 250 places. That means someone has to know, at any moment, exactly how many places are left and who is close to finishing, and it has to be the same number members are being
         shown, or the complaints write themselves.
       </p>
 
       <p>
-        The giveaway is handled here too, including running the draw, with the pool of
-        prizes and the winners recorded. Both mechanics are the kind of thing that gets run
+        The giveaway is handled here too, including checking entries and running the draw. Both mechanics are the kind of thing that gets run
         out of a spreadsheet at first and becomes unmanageable at precisely the moment they
         succeed.
       </p>
@@ -2183,54 +2209,55 @@ footer.end{
       <div class="sect-head"><div class="sect-num">42</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Reports</h2><span class="route">/admin/reports</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/reports</span></div>
-        <img src="img/41-admin-reports.webp" alt="Member reports and complaints, with an audit trail attached." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>Member reports and complaints</b>, with an audit trail attached.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/reports</span></div>
+        <img src="img/41-admin-reports.webp" alt="The month so far: members, entries, votes and income." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>The month so far:</b> members, entries, votes and income.</figcaption></figure>
 
       <p class="lede">
-        When a member reports content or another member, it lands here — and every one gets
-        an answer.
+        How the business is doing, on one page: what came in, who joined, and what went
+        wrong with a payment.
       </p>
 
       <p>
-        Reports are triaged by seriousness, because they are not equivalent. Someone finding
-        an entry unfunny and someone alleging that footage was published without consent
-        both arrive through the same form and need very different response times.
+        Income is split into its five streams (memberships, book sales, competition entry
+        fees, editing and merchandise), each set against last month. Seeing them apart
+        matters, because a good month for books can hide a poor one for entries. Below that
+        come the competition figures: votes cast, entries approved, and the average between
+        them.
       </p>
 
       <p>
-        Each report carries its history: what was reported, by whom, what was decided, who
-        decided it, and when. On a platform of this kind that record is not bureaucracy —
-        it is the evidence that you acted, and the thing you would be asked for first if
-        anyone ever came asking.
-      </p>
-    </section>
+        The table worth opening most often is failed payments. A declined card is not a
+        member leaving, it is a member who has not noticed, and a prompt retry usually keeps
+        them. The page can also be exported for whoever does the books. Complaints and
+        appeals are not here; they go to the Support Desk, next.
+      </p>    </section>
 
     <section class="sect" id="a-support">
       <hr class="hairline">
       <div class="sect-head"><div class="sect-num">43</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Support Desk</h2><span class="route">/admin/support</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/support</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/support</span></div>
         <img src="img/42-admin-support.webp" alt="Tickets, response times and who is on the hook for each one." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>Tickets, response times and who is on the hook</b> for each one.</figcaption></figure>
 
       <p class="lede">
-        Every enquiry from the contact form, as a numbered ticket measured against the
-        response target published on the public site.
+        Every enquiry from the contact form, as a numbered ticket measured against a
+        response target only staff can see.
       </p>
 
       <p>
-        This is the other end of the Contact page. The targets promised out there are shown
-        in here as a clock: how long each ticket has been open, which are approaching their
+        This is the other end of the Contact page. There are six targets, from one hour for
+        a security problem to a day for a general question, and each ticket carries
+        its own clock: how long each ticket has been open, which are approaching their
         target, and which have missed it.
       </p>
 
       <p>
-        Tickets are categorised the same way members categorise them — billing, technical,
-        moderation appeals, competition queries — so the desk can see at a glance where the
-        volume actually comes from. That pattern is genuinely useful information: a spike in
-        billing tickets usually means something on the Memberships page is unclear, not that
+        Tickets are categorised the same way members categorise them (payments, technical
+        issues, appeals, competition eligibility and the rest), so the desk can see at a glance where the
+        volume actually comes from. That pattern is genuinely useful information: a spike in payment tickets usually means something on the Memberships page is unclear, not that
         members have become confused.
       </p>
     </section>
@@ -2240,9 +2267,9 @@ footer.end{
       <div class="sect-head"><div class="sect-num">44</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Communications</h2><span class="route">/admin/communications</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/communications</span></div>
-        <img src="img/43-admin-comms.webp" alt="Every automated message the platform sends, catalogued and editable." width="1800" height="1125" loading="lazy" decoding="async">
-      </div><figcaption><b>Every automated message the platform sends</b>, catalogued and editable.</figcaption></figure>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/communications</span></div>
+        <img src="img/43-admin-comms.webp" alt="Every automated message the platform sends, listed and open to preview." width="1800" height="1125" loading="lazy" decoding="async">
+      </div><figcaption><b>Every automated message the platform sends</b>, listed and open to preview.</figcaption></figure>
 
       <p class="lede">
         A catalogue of every automated message the platform sends — what triggers it, who
@@ -2250,9 +2277,10 @@ footer.end{
       </p>
 
       <p>
-        Welcome emails, purchase confirmations, entry approved, entry rejected, payment
-        taken, membership expiring, cashback qualified, prize won. Dozens of messages, each
-        fired by an event, each landing in someone's inbox with your name on it.
+        Welcome, membership confirmed, payment failed, entry approved, entry not approved,
+        voting open, you won. Twenty-one emails and nine kinds of on-site notice,
+        each fired by an event, each arriving with your name on it. Three of the
+        emails are written out in full; the rest show a sample line.
       </p>
 
       <p>
@@ -2268,29 +2296,30 @@ footer.end{
       <div class="sect-head"><div class="sect-num">45</div>
       <div><div class="eyebrow">Part three · the Control Room</div><h2>Revenue Model</h2><span class="route">/admin/revenue</span></div></div>
       <figure class="shot"><div class="frame">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.co.nz/#/admin/revenue</span></div>
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">appendageantics.com/#/admin/revenue</span></div>
         <img src="img/44-admin-revenue.webp" alt="Your own revenue model, rendered as a working screen." width="1800" height="1125" loading="lazy" decoding="async">
       </div><figcaption><b>Your own revenue model</b>, rendered as a working screen.</figcaption></figure>
 
       <p class="lede">
-        Your own revenue model, built into the platform as a live screen rather than left in
-        a spreadsheet.
+        Your own revenue model, rebuilt on your current prices as a live screen rather than
+        left in a spreadsheet.
       </p>
 
       <p>
-        Membership revenue by tier and division, book sales, editing income, set against the
-        campaign refunds and the prize commitments. It is your model, using your figures —
-        rendered so the numbers move when the inputs do.
+        It covers memberships and competition entries. Choose how many members you have and
+        which mix of tiers they buy, and every line below recalculates: income,
+        refunds and failed payments, GST, then running costs. Books, editing and
+        merchandise are listed separately underneath, because the model does not
+        count them.
       </p>
 
       <div class="note is-gold">
-        <strong>Three things Mark will want to talk through.</strong> The model as supplied
-        prices Blokes Expert at a figure your store no longer charges. The GST deduction is
-        calculated on the pre-refund figure rather than the net. And storage, transcoding and
-        streaming — the costs that grow in direct proportion to how well the competition
-        goes — are not in it at all. None of these are difficult to fix, but all three make
-        the picture look better than it is, and the third one gets worse precisely when
-        everything else is going right.
+        <strong>How to read the big number.</strong> It uses the current Expert price in
+        both divisions, the GST working has been checked and holds, and video
+        storage and streaming are now counted as running costs. What it leaves out
+        is listed on the screen: wages, age checks, prizes and cashback, marketing
+        and legal work. The member numbers are there to test the sums. They are not
+        a forecast.
       </div>
     </section>
 
@@ -2311,9 +2340,10 @@ footer.end{
 
       <h3>Real</h3>
       <ul class="plain">
-        <li>Every screen shown here exists and can be clicked through, in any browser, right now.</li>
+        <li>Every screen shown here exists and can be clicked through right now.</li>
         <li>The structure — how the books, competition, memberships and staff tools relate — is worked out in full, not sketched.</li>
-        <li>Your content is used as supplied: the brand, both award shows, the book titles, the tier names and prices, the prize board, the division structure, the entry requirements, the judging criteria and the About copy.</li>
+        <li>Your content is used as supplied: the brand, the Awards, the five books and their
+        activities, the tier names and prices, the prize board, the division structure, the entry requirements, the judging criteria and the About copy.</li>
         <li>The arithmetic is consistent. Tier totals, prize amounts, campaign figures and leaderboard scores all agree with each other, across every page they appear on. Two independent reviewers went looking for contradictions specifically.</li>
       </ul>
 
@@ -2321,17 +2351,20 @@ footer.end{
       <ul class="plain">
         <li><b>Every person.</b> All members, entrants, commenters and staff are invented. None of them exist.</li>
         <li><b>Every statistic.</b> Member counts, votes, sales figures and rankings are plausible fabrications chosen to make the screens legible.</li>
-        <li><b>All 49 comments</b>, and all entry titles are ours, written to demonstrate tone. The six challenge categories are now six of your real Volume One activities.</li>
-        <li><b>The New Zealand setting</b> is an assumption, not a decision you have made.</li>
+        <li><b>All 42 comments</b>, and all entry titles are ours, written to demonstrate tone. The six challenge categories are now six of your real Volume One activities.</li>
+        <li><b>Every date.</b> The season, the draw and the closing dates are stand-ins
+        until you set the real ones.</li>
       </ul>
 
       <h3>Not built at all</h3>
       <ul class="plain">
-        <li><b>Payments.</b> Carts total correctly; no money moves and no card details are collected. An R18 platform needs a processor willing to take that business, at rates that reflect it.</li>
-        <li><b>Video.</b> No upload, storage, transcoding or playback. This is the largest ongoing cost in the whole venture and the one that grows with success.</li>
-        <li><b>Identity and age verification.</b> Self-declaration stands in for what would be a third-party service.</li>
+        <li><b>Payments.</b> Carts total correctly and the checkout shows a pretend card form; no money moves and
+        nothing typed there is kept. An R18 platform needs a processor willing to take that business, at rates that reflect it.</li>
+        <li><b>Video.</b> No member uploads, storage, transcoding or playback. This is a running cost that grows with success.</li>
+        <li><b>Identity and age verification.</b> A visitor's own word stands in for the real check.</li>
         <li><b>Email.</b> The message catalogue lists what would be sent; nothing sends.</li>
-        <li><b>Persistence.</b> Nothing is saved. Refresh the page and every decision resets.</li>
+        <li><b>Persistence.</b> Nothing is saved for good. Your cart, your sign-in, purchases, votes, comments, a lodged entry
+        and moderation rulings last until the browser tab closes; everything else resets sooner.</li>
       </ul>
 
       <div class="note is-gold">
@@ -2351,82 +2384,28 @@ footer.end{
       </div>
 
       <p class="lede">
-        The prototype's job was to make the concept concrete enough to make decisions
-        about. Here is what it has surfaced.
+        The prototype's job was to make the concept concrete enough to make decisions about.
+        The big one is made.
       </p>
 
       <p>
-        Building this out revealed that the venture is really two businesses with very
-        different cost profiles. Selling an e-book series is a modest, well-understood
-        operation. Running an R18 user-generated video competition is a substantially larger
-        one, and almost all of its cost sits in the three things this prototype could not
-        build: payment processing at high-risk rates, age and identity verification, and
-        video storage and streaming — plus the moderation effort the Control Room makes
-        visible.
+        Building this out showed that the venture is really two businesses. Selling an
+        e-book series is a modest, well-understood operation. Running an R18 video
+        competition is a substantially larger one. So the order is the one already agreed:
+        the books first, for New Zealand and Australia, then the competition.
       </p>
 
       <p>
-        That is worth knowing before committing, and it points at an obvious sequencing
-        question: whether the books go first to prove the audience, with the competition
-        platform following once there is a population to compete. Mark will take you through
-        that properly, with numbers.
+        Everything in this tour is there to show where that leads. The open items are being
+        handled by email, so there is nothing here you need to fill in or send back.
       </p>
 
-      <h3>Decisions this raised that are yours</h3>
-      <ul class="plain">
-        <li>Four places where your store prices and your tier tables disagree.</li>
-        <li>One tier that currently offers fewer perks than a cheaper one, and another division where the pricing runs the opposite way.</li>
-        <li>Volume Five carrying two different titles across your materials.</li>
-        <li>Whether New Zealand is the target market or a placeholder.</li>
-        <li>The three gaps in the revenue model noted on the previous screen.</li>
-      </ul>
-
-      <h3>Assets that would sharpen it</h3>
-      <ul class="plain">
-        <li>Text-free re-exports of the hero artwork — the current versions have headlines and a painted-on button baked into the image.</li>
-        <li>Crest and badge artwork with transparent backgrounds.</li>
-        <li>Real emblems for each division, rather than the shared mark standing in for both.</li>
-        <li>Community photography, for the sections that currently lean on illustration.</li>
-      </ul>
-
-      <p>
-        None of these are obstacles. They are the ordinary list of things that turn a
-        convincing prototype into a launchable product, and the fact that the list is this
-        short is the most encouraging thing in this document.
-      </p>
-    </section>
-
-    <section class="sect">
-      <div class="sect-head">
-        <div class="eyebrow-gold">What happens next</div>
-        <h2>Your turn — a few questions</h2>
+      <div class="note">
+        <strong>The earlier questions.</strong> You answered these in September. The page is
+        kept as a record: <a href="questions.html">Before We Build</a>.
       </div>
-      <p class="lede">
-        Everything above is what we could work out on our own. The rest needs you.
-      </p>
-      <div class="panel">
-        <h3><a href="questions.html">Before We Build →</a></h3>
-        <p>
-          A short set of questions, in the same place as this document. Some are quick
-          confirmations of the decisions listed above, where your own material pointed two ways
-          and we had to choose. A dozen or so genuinely decide the shape of the whole build —
-          the first four especially.
-        </p>
-        <p>
-          The second half is the honest account of what it takes to run a platform like this:
-          payment processing, age verification, the consent rules around video, and a couple of
-          points in your own revenue figures we would rather raise than quietly work around.
-          None of it is meant to put you off. It is the material that is much cheaper to face
-          now than in month nine.
-        </p>
-        <p class="note is-gold">
-          You can type your answers straight into the page and send them from there.
-        </p>
-      </div>
-    </section>
-
-    <footer class="end">
-      Appendage Antics — guided tour of the clickable prototype. Prepared August 2026.
+    </section>    <footer class="end">
+      Appendage Antics: guided tour of the clickable prototype. Prepared December 2026.
       Every member, entry, comment and statistic shown is invented for demonstration.
     </footer>
 
